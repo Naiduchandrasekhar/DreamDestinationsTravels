@@ -1,92 +1,78 @@
-import React from 'react';
+import React, { lazy, Suspense } from "react";
 import { createBrowserRouter, Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import Footer from "./Components/Footer";
 import Navbar from "./Components/Navbar";
+import Footer from "./Components/Footer";
 import WhatsAppWidget from "./Components/WhatsAppWidget";
-import Home from "./Pages/Home";
-import Contact from "./Pages/Contact";
-import OurCars from "./Pages/OurCars";
-import ArakuPackage from './Pages/ArakuPackage';
-import LambasingiPackage from './Pages/LambasingiPackage';
-import VanajangiPackage from './Pages/VanajangiPackage';
-import TemplePackage from './Pages/TemplePackage';
-import VizagTourPackage from './Pages/VizagTourPackage';
-import OdishaPackage from './Pages/OdishaPackage';
+import LoaderContainer from "./Components/LoaderContainer";
+import ScrollManager from "./Components/ScrollManager";
+
+const Home = lazy(() => import("./Pages/Home"));
+const Contact = lazy(() => import("./Pages/Contact"));
+const OurCars = lazy(() => import("./Pages/OurCars"));
+const ArakuPackage = lazy(() => import("./Pages/ArakuPackage"));
+const LambasingiPackage = lazy(() => import("./Pages/LambasingiPackage"));
+const VanajangiPackage = lazy(() => import("./Pages/VanajangiPackage"));
+const TemplePackage = lazy(() => import("./Pages/TemplePackage"));
+const VizagTourPackage = lazy(() => import("./Pages/VizagTourPackage"));
+const OdishaPackage = lazy(() => import("./Pages/OdishaPackage"));
+const NotFound = lazy(() => import("./Pages/NotFound"));
+
+const RouteFallback = () => (
+  <div className="page-offset" style={{ minHeight: "70vh" }}>
+    <LoaderContainer />
+  </div>
+);
 
 const PageTransition = () => {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        className="page-content"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -18 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-      >
-        <Outlet />
-      </motion.div>
-    </AnimatePresence>
+    <main id="main-content" className="page-content">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.32, ease: "easeOut" }}
+        >
+          <Suspense fallback={<RouteFallback />}>
+            <Outlet />
+          </Suspense>
+        </motion.div>
+      </AnimatePresence>
+    </main>
   );
 };
 
-const AppLayout = () => {
-  return (
-    <div className="app-shell">
-      <Navbar />
-      <PageTransition />
-      <Footer />
-      <WhatsAppWidget />
-    </div>
-  );
-};
+const AppLayout = () => (
+  <div className="app-shell">
+    <ScrollManager />
+    <Navbar />
+    <PageTransition />
+    <Footer />
+    <WhatsAppWidget />
+  </div>
+);
 
 const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
     children: [
-      {
-        path: "/",
-        element: <Home />
-      },
-      {
-        path: "/Contact",
-        element: <Contact />
-      },
-      {
-        path: "/OurCars",
-        element: <OurCars />
-      },
-      {
-        path: "/araku-package",
-        element: <ArakuPackage />
-      },
-      {
-        path: "/lambasingi-package",
-        element: <LambasingiPackage />
-      },
-      {
-        path: "/vanajangi-package",
-        element: <VanajangiPackage />
-      },
-      {
-        path: "/temple-package",
-        element: <TemplePackage />
-      },
-      {
-        path: "/vizag-tour-package",
-        element: <VizagTourPackage />
-      },
-      {
-        path: "/odisha-package",
-        element: <OdishaPackage />
-      }
-    ]
-  }
+      { index: true, element: <Home /> },
+      { path: "Contact", element: <Contact /> },
+      { path: "OurCars", element: <OurCars /> },
+      { path: "araku-package", element: <ArakuPackage /> },
+      { path: "lambasingi-package", element: <LambasingiPackage /> },
+      { path: "vanajangi-package", element: <VanajangiPackage /> },
+      { path: "temple-package", element: <TemplePackage /> },
+      { path: "vizag-tour-package", element: <VizagTourPackage /> },
+      { path: "odisha-package", element: <OdishaPackage /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
 ]);
 
 export default appRouter;

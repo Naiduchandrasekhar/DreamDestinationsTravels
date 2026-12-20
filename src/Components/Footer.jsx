@@ -1,9 +1,11 @@
 import React from "react";
-import whatsUpIcon from "../Images/whatsUpIcon.png";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useTranslation } from '../hooks/useTranslation';
-import { navLinks } from '../utils/navigation';
+import { FaWhatsapp, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { useTranslation } from "../hooks/useTranslation";
+import { navLinks } from "../utils/navigation";
+import { siteConfig, buildWhatsAppUrl } from "../utils/siteConfig";
+import { travelPlaces } from "../utils/packageData";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -11,68 +13,86 @@ const Footer = () => {
   return (
     <motion.footer
       className="app-footer"
-      style={{
-        background: 'var(--bg-dark)',
-        color: '#f8fafc',
-        padding: '5rem 0 3rem 0',
-        marginTop: 'auto',
-        borderTop: '1px solid rgba(255,255,255,0.05)'
-      }}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.7 }}
     >
-      <div className="container">
-        <div className="footer-grid d-flex flex-column flex-lg-row justify-content-between gap-5 mb-5">
-          <div style={{ maxWidth: '350px' }}>
-            <h4 className="fw-bold mb-3" style={{ fontFamily: 'Outfit', color: 'white' }}>{t('header.pageTitle')}</h4>
-            <p className="text-muted" style={{ lineHeight: 1.8 }}>
-              Your trusted partner for premium travel cars and unforgettable journeys in Visakhapatnam and beyond.
+      <div className="container-dd">
+        <div className="footer-grid-dd">
+          <div>
+            <h2 style={{ fontSize: "1.45rem", fontWeight: 800, marginBottom: "0.85rem", color: "#fff" }}>
+              {t("header.pageTitle")}
+            </h2>
+            <p className="text-muted-dd" style={{ fontSize: "0.92rem", lineHeight: 1.75, maxWidth: "340px" }}>
+              Comfortable car rentals, Vizag airport pickups, and private tour travel across Visakhapatnam, Andhra Pradesh, and Odisha.
             </p>
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brand btn-sm-dd"
+              style={{ marginTop: "1rem" }}
+            >
+              <FaWhatsapp size={17} aria-hidden="true" />
+              Book Your Ride
+            </a>
           </div>
 
           <div>
-            <h6 className="fw-semibold mb-2">Quick Links</h6>
-            <ul className="list-unstyled footer-links">
+            <h3 className="footer-heading">Navigation</h3>
+            <ul className="footer-links-list">
               {navLinks.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="link">
-                    {t(link.key)}
-                  </Link>
+                  <Link to={link.path}>{t(link.key)}</Link>
+                </li>
+              ))}
+              <li>
+                <a href="/#our-services">Our Services</a>
+              </li>
+              <li>
+                <a href="/#how-it-works">How It Works</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="footer-heading">Services &amp; Tours</h3>
+            <ul className="footer-links-list">
+              {travelPlaces.map((place) => (
+                <li key={place.key}>
+                  <Link to={place.path}>{t(place.titleKey)}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h6 className="fw-semibold mb-3 text-white" style={{ fontFamily: 'Outfit', letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '0.9rem' }}>Contact</h6>
-            <p className="mb-2" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Phone: <a href="tel:+918790535149" className="link text-white text-decoration-none">+91 87905 35149</a>
-            </p>
-            <p className="mb-4" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Email: <a className="link text-white text-decoration-none" href="mailto:dreamdestinationsonline@gmail.com">
-                dreamdestinationsonline@gmail.com
-              </a>
-            </p>
-            <a
-              href="https://wa.me/918790535149"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-brand d-inline-flex align-items-center gap-2"
-              style={{ padding: '0.8rem 1.8rem', fontSize: '0.95rem' }}
-            >
-              <img className="whatsUpIcon" src={whatsUpIcon} alt="WhatsApp" style={{ width: '24px' }} />
-              Book Now
-            </a>
-            <p className="mt-4" style={{ fontSize: "0.9rem", color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>
-              14-170-1/9, near Saradapeetam, Chinnamushidiwada, Pendurthi, Visakhapatnam, Andhra Pradesh 531173
-            </p>
+            <h3 className="footer-heading">Contact</h3>
+            <ul className="footer-links-list" style={{ gap: "0.75rem" }}>
+              <li>
+                <a href={`tel:${siteConfig.phoneRaw}`} style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                  <FaPhoneAlt size={13} className="text-accent" aria-hidden="true" />
+                  {siteConfig.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.email}`} style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                  <FaEnvelope size={13} className="text-accent" aria-hidden="true" />
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li style={{ display: "flex", alignItems: "flex-start", gap: "0.55rem", fontSize: "0.86rem", color: "#94a3b8", lineHeight: 1.6 }}>
+                <FaMapMarkerAlt size={14} className="text-accent" style={{ marginTop: "0.2rem", flexShrink: 0 }} aria-hidden="true" />
+                <span>{siteConfig.address}</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="footer-bottom text-center pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }}>
-          &copy; {new Date().getFullYear()} Dream Destination. All rights reserved.
+        <div className="footer-bottom-dd">
+          <span>&copy; {new Date().getFullYear()} {siteConfig.siteName}. All rights reserved.</span>
+          <span>Visakhapatnam · Araku Valley · Lambasingi · Vanajangi · Odisha</span>
         </div>
       </div>
     </motion.footer>

@@ -1,47 +1,47 @@
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
-import arakuLandscape from '../Images/arakuLandscape.jpg'
-import borraCaves from '../Images/borraCaves.jpg'
-import divisBeachImage from '../Images/divisBeachImage.jpg' // generic fallback
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
+import { arakuLandscape } from "../utils/images";
+import TiltCard3D from "./ui/TiltCard3D";
 
-const TourCard = ({ image, title, description, path }) => {
-    const navigate = useNavigate()
-    const [imgSrc, setImgSrc] = useState(image)
+const TourCard = ({ image, title, description, path, tag, meta }) => {
+  const [imgSrc, setImgSrc] = useState(image);
 
-    const handleImageError = () => {
-        // choose fallback based on title keywords
-        if (title && title.toLowerCase().includes('araku')) {
-            setImgSrc(arakuLandscape)
-        } else if (title && title.toLowerCase().includes('vanajangi')) {
-            setImgSrc(borraCaves)
-        } else {
-            setImgSrc(divisBeachImage)
-        }
-    }
-
-    return (
-        <motion.div
-      className='card d-flex flex-column justify-content-between align-items-stretch border-0'
-      initial={{ opacity: 0, y: 30 }}
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      viewport={{ once: true, margin: "-50px" }}
-      whileHover={{ y: -12 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: "-40px" }}
+      style={{ height: "100%" }}
     >
-      <div className='position-relative overflow-hidden bg-light d-flex justify-content-center align-items-center' style={{ borderTopLeftRadius: 'var(--radius-lg)', borderTopRightRadius: 'var(--radius-lg)', height: '220px' }}>
-        <img src={imgSrc} alt={title} className='cardImage w-100 h-100' onError={handleImageError} style={{ objectFit: 'cover' }} />
-        <div className='position-absolute bottom-0 w-100' style={{ height: '50%', background: 'linear-gradient(to top, rgba(15,23,42,0.8), transparent)' }}></div>
-      </div>
-      <div className='p-4 flex-grow-1 d-flex flex-column bg-white' style={{ borderBottomLeftRadius: 'var(--radius-lg)', borderBottomRightRadius: 'var(--radius-lg)' }}>
-        <h5 className='card-title mb-3 text-dark' style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.4rem' }}>{title}</h5>
-        <p className='card-text text-muted flex-grow-1 mb-4' style={{ lineHeight: 1.6 }}>{description}</p>
-        <button className='btn btn-secondary mt-auto align-self-start' style={{ borderColor: 'var(--accent)', color: 'var(--accent)', background: 'transparent' }} onClick={() => navigate(`${path}`)}>
-          Explore Package
-        </button>
-      </div>
+      <TiltCard3D className="tour-card-dd" maxTilt={7}>
+        <div className="tour-card-media">
+          <img
+            src={imgSrc}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="360"
+            onError={() => setImgSrc(arakuLandscape)}
+          />
+          <div className="tour-card-gradient" aria-hidden="true" />
+          {tag && <span className="tour-card-tag">{tag}</span>}
+          {meta && <span className="tour-card-meta">{meta}</span>}
+        </div>
+        <div className="tour-card-body">
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <Link to={path} className="btn-ghost btn-sm-dd" style={{ alignSelf: "flex-start" }}>
+            Explore Package
+            <FiArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </TiltCard3D>
     </motion.div>
-    )
-}
+  );
+};
 
-export default TourCard
+export default TourCard;

@@ -1,30 +1,28 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
-// helper to load persisted language from localStorage
 const loadLanguage = () => {
   try {
-    const stored = localStorage.getItem('preferredLanguage');
-    return stored || 'en';
-  } catch (e) {
-    return 'en';
+    const stored = localStorage.getItem("preferredLanguage");
+    return stored || "en";
+  } catch {
+    return "en";
   }
 };
 
-// initial state will keep track of the currently selected language code
 const initialState = {
-  current: loadLanguage(), // default or persisted value
+  current: loadLanguage(),
 };
 
 const languageSlice = createSlice({
-  name: 'language',
+  name: "language",
   initialState,
   reducers: {
     setLanguage(state, action) {
       state.current = action.payload;
       try {
-        localStorage.setItem('preferredLanguage', action.payload);
-      } catch (e) {
-        // ignore write errors
+        localStorage.setItem("preferredLanguage", action.payload);
+      } catch {
+        // ignore storage errors
       }
     },
   },

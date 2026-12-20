@@ -1,418 +1,374 @@
-import React, { useEffect, useState } from 'react'
-import carFilterIcon from "../Images/carFilterIcon.png";
-import seatsIcon from "../Images/seatsIcon.png";
-import whatsUpIcon from "../Images/whatsUpIcon.png";
-import luggageIcon from "../Images/luggageIcon.png";
-import carwalDzireImage from "../Images/carwaleDzireImage.jpg";
-import urbaniaVanImage from "../Images/urbaniaVanImage.jpg";
-import amazeRedCar from "../Images/amazeRedCar.jpg";
-import fortunerCar from "../Images/fortunerCar.jpg";
-import volovoBus from "../Images/volovoBus.jpg";
-import memberIcon from "../Images/memberIcon.png"
-import searchLogo from "../Images/searchLogo.png"
-import toll from "../Images/toll.png"
-import grandVitaraCarImage from "../Images/grandVitaraCarImage.webp";
-import ertigaCarWaleImage from "../Images/ertigaCarWaleImage.webp";
-import swiftVDICarwaleImage from "../Images/swiftVDICarwale.webp";
-import innovaCrystaCarwaleImage from "../Images/innovaCrystaCarwaleImage.webp";
-import mainFirstBgImage from "../Images/mainFirstBgImage.webp";
-import innovaHycrosCarWaleImage from "../Images/innovaHycrosCarWaleImage.webp"
-import xuvCarImage from "../Images/xuvCarImage.webp"
-import { Link } from 'react-router-dom';
-import { motion } from "framer-motion";
+import React, { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { FaUsers, FaSuitcase, FaWhatsapp, FaRoad, FaFilter, FaTimes, FaCheckCircle } from "react-icons/fa";
+import { allCars, filterGroups } from "../utils/carData";
+import { buildWhatsAppUrl } from "../utils/siteConfig";
+import TiltCard3D from "./ui/TiltCard3D";
 
+const EMPTY_FILTERS = {
+  brand: [],
+  category: [],
+  seats: [],
+  price: [],
+};
 
-const AllCars = ({ hideViewMoreCarsBtn, hideFilterSection }) => {
-    const carData = [
-        {
-            id: 1,
-            brand: "Maruti Suzuki",
-            model: "Dzire",
-            image: carwalDzireImage,
-            price: "2500",
-            seats: "4",
-            luggage: "2",
-            baseFare: "14/- per KM"
-        },
+const FilterControls = ({ idPrefix, filterData, onToggle, onClear, activeCount }) => (
+  <>
+    <div className="filter-panel-title">
+      <span>Filter Fleet</span>
+      {activeCount > 0 && (
+        <button
+          type="button"
+          onClick={onClear}
+          style={{
+            background: "transparent",
+            border: "none",
+            color: "var(--accent-bright)",
+            fontSize: "0.78rem",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          Clear ({activeCount})
+        </button>
+      )}
+    </div>
 
-        {
-            id: 2,
-            brand: "Honda",
-            model: "Amaze",
-            image: amazeRedCar,
-            price: "2500",
-            seats: "4",
-            luggage: "2",
-            baseFare: "14/- per KM"
-        },
-        {
-            id: 3,
-            brand: "Maruti Suzuki",
-            model: "Ertiga",
-            image: ertigaCarWaleImage,
-            price: "3500",
-            seats: "6",
-            luggage: "3",
-            baseFare: "18/- per KM"
-        },
-        {
-            id: 4,
-            brand: "Toyota",
-            model: "Innova Crysta",
-            image: innovaCrystaCarwaleImage,
-            price: "4000",
-            seats: "7",
-            luggage: "3",
-            baseFare: "20/- per KM"
-        },
-        {
-            id: 5,
-            brand: "Toyota",
-            model: "Innova Hycross",
-            image: innovaHycrosCarWaleImage,
-            price: "4500",
-            seats: "7",
-            luggage: "3",
-            baseFare: "20/- per KM"
-        },
-        {
-            id: 6,
-            brand: "Toyota",
-            model: "Fortuner",
-            image: fortunerCar,
-            price: "10000",
-            seats: "7",
-            luggage: "3",
-            baseFare: "45/- per KM"
-        },
-        {
-            id: 7,
-            brand: "17 Seater",
-            model: "Tempo Traveller",
-            image: urbaniaVanImage,
-            price: "7000",
-            seats: "17",
-            luggage: "20",
-            baseFare: "35/- per KM"
-        },
-        {
-            id: 8,
-            brand: "45 Seater",
-            model: "Bus",
-            image: volovoBus,
-            price: "15000",
-            seats: "45",
-            luggage: "50",
-            baseFare: "95/- per KM"
-        }
-    ];
-
-    const [filterData, setFilterData] = useState({
-        brand: [],
-        model: [],
-        price: [],
-        seats: []
-    })
-
-    const handleCheckboxChange = (e) => {
-        const { name, value, checked } = e.target;
-
-        setFilterData((prev) => {
-            const updatedFilters = { ...prev };
-
-            // Step 1: Update the clicked filter (models)
-            const currentValues = new Set(prev[name] || []);
-            checked ? currentValues.add(value) : currentValues.delete(value);
-            updatedFilters[name] = Array.from(currentValues);
-
-            // Step 2: Get matching cars based on the clicked value (model)
-            const clickedValueCars = carData.filter(car => String(car[name]) === value);
-
-            // Step 3: Collect related filter values from those cars
-            const relatedBrands = new Set(updatedFilters.brand || []);
-            const relatedModels = new Set(updatedFilters.model || []);
-            const relatedSeats = new Set(updatedFilters.seats || []);
-            const relatedPrices = new Set(updatedFilters.price || []);
-
-            clickedValueCars.forEach(car => {
-                if (checked) {
-                    relatedBrands.add(car.brand);
-                    relatedModels.add(car.model);
-                    relatedSeats.add(String(car.seats));
-                    relatedPrices.add(String(car.price));
-                } else {
-                    relatedBrands.delete(car.brand);
-                    relatedModels.delete(car.model);
-                    relatedSeats.delete(String(car.seats));
-                    relatedPrices.delete(String(car.price));
-                }
-            });
-
-            // Step 4: Ensure brand stays in filter only if there's at least one model for that brand
-            const remainingModels = carData.filter(car =>
-                relatedModels.has(car.model)
-            );
-            const brandsToKeep = new Set();
-            remainingModels.forEach(car => brandsToKeep.add(car.brand));
-
-            // Step 5: Update the filters (brand, model, seats, price)
-            updatedFilters.brand = Array.from(brandsToKeep);
-
-            // Step 6: Ensure seats and price filters are valid based on remaining cars
-            const remainingSeats = new Set(remainingModels.map(car => String(car.seats)));
-            const remainingPrices = new Set(remainingModels.map(car => String(car.price)));
-
-            updatedFilters.seats = Array.from(remainingSeats);
-            updatedFilters.price = Array.from(remainingPrices);
-
-            // Return updated filter values
-            return {
-                brand: Array.from(brandsToKeep),
-                model: Array.from(relatedModels),
-                seats: Array.from(remainingSeats),
-                price: Array.from(remainingPrices),
-            };
-        });
-    };
-
-
-    const handleClearAllFilters = () => {
-        setFilterData({
-            brand: [],
-            model: [],
-            price: [],
-            seats: []
-        })
-    }
-
-    const [filteredCars, setFilteredCars] = useState(carData || []);
-
-    useEffect(() => {
-        const filtered = carData.filter(car => {
+    {filterGroups.map((group) => (
+      <div className="filter-group" key={group.name}>
+        <span className="filter-group-label">{group.label}</span>
+        <div className="filter-options-grid" role="group" aria-label={`Filter by ${group.label}`}>
+          {group.options.map((option) => {
+            const checked = filterData[group.name].includes(option);
+            const inputId = `${idPrefix}-${group.name}-${option.replace(/\s+/g, "-")}`;
             return (
-                (!filterData.brand || filterData.brand.length === 0 || filterData.brand.includes(car.brand)) &&
-                (!filterData.model || filterData.model.length === 0 || filterData.model.includes(car.model)) &&
-                (!filterData.seats || filterData.seats.length === 0 || filterData.seats.includes(String(car.seats))) &&
-                (!filterData.price || filterData.price.length === 0 || filterData.price.includes(String(car.price)))
+              <label key={inputId} htmlFor={inputId} className={`filter-chip ${checked ? "checked" : ""}`}>
+                <input
+                  id={inputId}
+                  type="checkbox"
+                  className="sr-only"
+                  checked={checked}
+                  onChange={() => onToggle(group.name, option)}
+                />
+                {group.format ? group.format(option) : option}
+              </label>
             );
-        });
-
-        setFilteredCars(filtered);
-    }, [filterData]);
-
-    return (
-        <div>
-            <div className='container'>
-                <div className='py-3'>
-                    {hideFilterSection ? "" : <div className='d-flex d-lg-none justify-content-center align-items-center mb-1' data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">
-                        <button className="btn filterButtonText" type="button" ><img className='searchLogo' src={searchLogo} alt='searchLogo' /> Filter your favourite car</button>
-                        <div className='mx-2'>
-                            <img className='carFilterIcon' src={carFilterIcon} alt='carFilterIcon' />
-                        </div>
-                    </div>}
-                    <div className="offcanvas offcanvas-bottom" tabIndex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel">
-                        <div className="offcanvas-header">
-                            <h5>Filter Cars</h5>
-                            <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                        </div>
-                        <div className="offcanvas-body small">
-                            <div className="d-flex d-lg-none d-flex flex-column justify-content-center filterCarSectionContainer">
-                                {/* Filter Section Template */}
-                                {[
-                                    { label: "Brand", options: ["Maruti Suzuki", "Toyota", "Honda", "17 Seater", "45 Seater"], name: "brand" },
-                                    { label: "Model", options: ["Dzire", "Ertiga", "Amaze", "Bus", "Innova Crysta", "Innova Hycross", "Tempo Traveller", "Fortuner"], name: "model" },
-                                    { label: "Seats", options: ["4", "6", "7", "17", "45"], name: "seats", format: val => `${val} Seats` },
-                                    { label: "Price", options: ["2500", "3500", "4000", "4500", "7000", "10000", "15000"], name: "price", format: val => `₹ ${Number(val).toLocaleString("en-IN")}` }
-                                ].map((filter, idx) => (
-                                    <div className="mb-3" key={idx}>
-                                        <strong>{filter.label}</strong>
-                                        <div className="d-flex flex-wrap gap-2 fontSize14 mt-2">
-                                            {filter.options.map((option, i) => (
-                                                <div className="form-check" key={i} style={{ minWidth: '48%' }}>
-                                                    <input
-                                                        id={`${filter.name}-${option}`}
-                                                        className="form-check-input cursorPointer"
-                                                        type="checkbox"
-                                                        name={filter.name}
-                                                        value={option}
-                                                        onChange={handleCheckboxChange}
-                                                        checked={filterData[filter?.name]?.includes(option)}
-                                                    />
-                                                    <label htmlFor={`${filter.name}-${option}`} className="form-check-label cursorPointer">
-                                                        {filter.format ? filter.format(option) : option}
-                                                    </label>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                ))}
-                                <button className="btn btn-secondary w-100" onClick={handleClearAllFilters}>Clear All</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className='d-flex justify-content-center justify-content-lg-start align-items-start'>
-
-
-                        <div className={`${hideFilterSection ? "col-lg-12" : "col-lg-9  justify-content-lg-start"} d-flex justify-content-center flex-wrap`}>
-                            {filteredCars?.map((carDetails, index) => {
-                                const modalId = carDetails?.model?.replace(/\s+/g, '_');
-
-                                return (
-                                    <React.Fragment key={carDetails?.id}>
-                                        {/* Car Card with Motion */}
-                                        <motion.div
-                                            className='m-2 text-center fontSize13 fontWeight600 card border-0'
-                                            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-                                            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
-                                            viewport={{ once: true, margin: "-50px" }}
-                                            style={{ width: '320px', maxWidth: '100%' }}
-                                        >
-                                            <div className='position-relative overflow-hidden d-flex justify-content-center align-items-center bg-light' style={{ borderTopLeftRadius: 'var(--radius-lg)', borderTopRightRadius: 'var(--radius-lg)', minHeight: '180px' }}>
-                                                <img className='carImage img-fluid' src={carDetails?.image} alt={carDetails?.brand} style={{ maxHeight: '180px', objectFit: 'contain' }} />
-                                                <div className='position-absolute top-0 end-0 bg-primary text-white px-3 py-1 m-3 rounded-pill fontSize12 fw-bold shadow-sm' style={{ background: 'linear-gradient(135deg, var(--accent), #fcd34d)' }}>
-                                                    ₹{parseFloat(carDetails?.price)?.toLocaleString('en-IN')}
-                                                </div>
-                                            </div>
-                                            <div className='p-4 bg-white d-flex flex-column h-100' style={{ borderBottomLeftRadius: 'var(--radius-lg)', borderBottomRightRadius: 'var(--radius-lg)' }}>
-                                                <h5 className='mb-3 text-dark fw-bold' style={{ fontFamily: 'Outfit' }}>{carDetails?.brand} {carDetails?.model}</h5>
-                                                <div className='d-flex justify-content-between align-items-center mb-2'>
-                                                    <div className='d-flex align-items-center text-muted'>
-                                                        <img className='me-1' src={memberIcon} alt='seats' style={{width: '16px'}} />
-                                                        <span className='fontSize12'>{carDetails?.seats} Seats</span>
-                                                    </div>
-                                                    <div className='d-flex align-items-center text-muted'>
-                                                        <img className='me-1' src={luggageIcon} alt='luggage' style={{width: '16px'}} />
-                                                        <span className='fontSize12'>{carDetails?.luggage} Bags</span>
-                                                    </div>
-                                                </div>
-                                                <div className='text-center mt-auto pt-3'>
-                                                    <button className='btn btn-brand w-100' data-bs-toggle='modal' data-bs-target={`#${modalId}`}>
-                                                        View Details
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </motion.div>
-
-                                        {/* Bootstrap Modal - outside motion.div to keep functionality intact */}
-                                        <div
-                                            className='modal fade'
-                                            id={modalId}
-                                            data-bs-backdrop='static'
-                                            data-bs-keyboard='false'
-                                            tabIndex='-1'
-                                            aria-labelledby={`${modalId}_Label`}
-                                            aria-hidden='true'
-                                        >
-                                            <div className='modal-dialog modal-lg'>
-                                                <div className='modal-content'>
-                                                    <div className='modal-header bg-light'>
-                                                        <h5 className='modal-title fw-bold' id={`${modalId}_Label`}>
-                                                            {carDetails?.brand} {carDetails?.model}
-                                                        </h5>
-                                                        <button type='button' className='btn-close' data-bs-dismiss='modal' aria-label='Close'></button>
-                                                    </div>
-                                                    <div className='modal-body'>
-                                                        <div className='row'>
-                                                            <div className='col-md-6'>
-                                                                <img src={carDetails?.image} alt={carDetails?.brand} className='img-fluid rounded' />
-                                                            </div>
-                                                            <div className='col-md-6'>
-                                                                <h6 className='fw-bold mb-3'>Car Specifications</h6>
-                                                                <div className='mb-2'>
-                                                                    <strong>Brand:</strong> {carDetails?.brand}
-                                                                </div>
-                                                                <div className='mb-2'>
-                                                                    <strong>Model:</strong> {carDetails?.model}
-                                                                </div>
-                                                                <div className='mb-2'>
-                                                                    <strong>Seating Capacity:</strong> {carDetails?.seats} Seats
-                                                                </div>
-                                                                <div className='mb-2'>
-                                                                    <strong>Luggage Space:</strong> {carDetails?.luggage} Bags
-                                                                </div>
-                                                                <div className='mb-2'>
-                                                                    <strong>Base Fare:</strong> {carDetails?.baseFare}
-                                                                </div>
-                                                                <div className='mb-3'>
-                                                                    <small className='text-muted'>* Excluding toll charges. Minimum 300 kms for outstation trips.</small>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div className='modal-footer'>
-                                                        <button type='button' className='btn btn-secondary' data-bs-dismiss='modal'>
-                                                            Close
-                                                        </button>
-                                                        <a
-                                                            href="https://wa.me/918790535149"
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className='text-decoration-none'
-                                                        >
-                                                            <button className='btn btn-brand d-flex align-items-center'>
-                                                                <img className='whatsUpIcon me-2' src={whatsUpIcon} alt='WhatsApp' style={{width: '20px'}} />
-                                                                Book Now
-                                                            </button>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </React.Fragment>
-                                );
-                            })}
-                        </div>
-
-
-                        {hideFilterSection ? "" :
-                            <div className="d-none d-lg-block d-flex flex-column justify-content-center filterCarSectionContainer">
-                                <h5>Filter Cars</h5>
-
-                                {/* Filter Section Template */}
-                                {[
-                                    { label: "Brand", options: ["Maruti Suzuki", "Toyota", "Honda", "17 Seater", "45 Seater"], name: "brand" },
-                                    { label: "Model", options: ["Dzire", "Ertiga", "Amaze", "Bus", "Innova Crysta", "Innova Hycross", "Tempo Traveller", "Fortuner"], name: "model" },
-                                    { label: "Seats", options: ["4", "6", "7", "17", "45"], name: "seats", format: val => `${val} Seats` },
-                                    { label: "Price", options: ["2500", "3500", "4000", "4500", "7000", "10000", "15000"], name: "price", format: val => `₹ ${Number(val).toLocaleString("en-IN")}` }
-                                ].map((filter, idx) => (
-                                    <div className="mb-3" key={idx}>
-                                        <strong>{filter.label}</strong>
-                                        <div className="d-flex flex-wrap gap-2 fontSize14 mt-2">
-                                            {filter.options.map((option, i) => (
-                                                <div className="form-check" key={i} style={{ minWidth: '48%' }}>
-                                                    <input
-                                                        id={`${filter.name}-${option}`}
-                                                        className="form-check-input cursorPointer"
-                                                        type="checkbox"
-                                                        name={filter.name}
-                                                        value={option}
-                                                        onChange={handleCheckboxChange}
-                                                        checked={filterData[filter?.name]?.includes(option)}
-                                                    />
-                                                    <label htmlFor={`${filter.name}-${option}`} className="form-check-label cursorPointer">
-                                                        {filter.format ? filter.format(option) : option}
-                                                    </label>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                ))}
-                                <button className="btn btn-secondary w-100" onClick={handleClearAllFilters}>Clear All</button>
-                            </div>
-                        }
-                    </div>
-                </div>
-                {hideViewMoreCarsBtn ? "" : <div className='d-flex justify-content-center'>
-                    <Link to="/OurCars" className="navbarPageNames">
-                        <button className='descriptionButtons bgLinearGradient '>
-                            View More Cars
-                        </button>
-                    </Link>
-                </div>}
-            </div>
+          })}
         </div>
-    )
-}
+      </div>
+    ))}
+  </>
+);
 
-export default AllCars
+const AllCars = ({ hideViewMoreCarsBtn = false, hideFilterSection = false }) => {
+  const [filterData, setFilterData] = useState(EMPTY_FILTERS);
+  const [selectedCar, setSelectedCar] = useState(null);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  const toggleFilter = (group, value) => {
+    setFilterData((prev) => {
+      const current = prev[group];
+      const exists = current.includes(value);
+      return {
+        ...prev,
+        [group]: exists ? current.filter((v) => v !== value) : [...current, value],
+      };
+    });
+  };
+
+  const clearFilters = () => setFilterData(EMPTY_FILTERS);
+
+  const activeFilterCount =
+    filterData.brand.length +
+    filterData.category.length +
+    filterData.seats.length +
+    filterData.price.length;
+
+  const filteredCars = useMemo(() => {
+    return allCars.filter((car) => {
+      const matchBrand = filterData.brand.length === 0 || filterData.brand.includes(car.brand);
+      const matchCategory = filterData.category.length === 0 || filterData.category.includes(car.category);
+      const matchSeats = filterData.seats.length === 0 || filterData.seats.includes(String(car.seats));
+      const matchPrice =
+        filterData.price.length === 0 || filterData.price.some((maxP) => car.price <= Number(maxP));
+      return matchBrand && matchCategory && matchSeats && matchPrice;
+    });
+  }, [filterData]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedCar(null);
+        setMobileFilterOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <div>
+      {!hideFilterSection && (
+        <div className="mobile-filter-trigger">
+          <button
+            type="button"
+            className="btn-ghost btn-sm-dd"
+            onClick={() => setMobileFilterOpen(true)}
+            aria-expanded={mobileFilterOpen}
+          >
+            <FaFilter size={13} aria-hidden="true" />
+            Filter Vehicles {activeFilterCount > 0 ? `(${activeFilterCount})` : ""}
+          </button>
+        </div>
+      )}
+
+      <div className={`fleet-layout ${hideFilterSection ? "no-filter" : ""}`}>
+        <div>
+          {filteredCars.length === 0 ? (
+            <div className="glass-panel" style={{ padding: "3rem 1.5rem", textAlign: "center" }}>
+              <h3 style={{ marginBottom: "0.5rem" }}>No vehicles match those filters</h3>
+              <p className="text-muted-dd" style={{ marginBottom: "1.25rem" }}>
+                Try clearing one or more filter options to see our full fleet.
+              </p>
+              <button type="button" className="btn-brand btn-sm-dd" onClick={clearFilters}>
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="fleet-grid">
+              {filteredCars.map((car, index) => (
+                <motion.div
+                  key={car.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25) }}
+                  viewport={{ once: true, margin: "-40px" }}
+                >
+                  <TiltCard3D className="car-card-dd" maxTilt={7}>
+                    <div className="car-card-media">
+                      <span className="car-category-pill">{car.category}</span>
+                      <span className="car-price-pill">₹{car.price.toLocaleString("en-IN")}/day</span>
+                      <img
+                        src={car.image}
+                        alt={`${car.brand} ${car.model}`}
+                        loading="lazy"
+                        decoding="async"
+                        width="400"
+                        height="240"
+                      />
+                    </div>
+                    <div className="car-card-body">
+                      <h3 className="car-card-title">
+                        {car.brand} {car.model}
+                      </h3>
+                      <div className="car-specs-row">
+                        <span className="car-spec-item">
+                          <FaUsers size={13} aria-hidden="true" />
+                          {car.seats} Seats
+                        </span>
+                        <span className="car-spec-item">
+                          <FaSuitcase size={12} aria-hidden="true" />
+                          {car.luggage} Bags
+                        </span>
+                        <span className="car-spec-item">
+                          <FaRoad size={13} aria-hidden="true" />
+                          {car.baseFare}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn-brand btn-sm-dd"
+                        style={{ width: "100%", marginTop: "auto" }}
+                        onClick={() => setSelectedCar(car)}
+                      >
+                        View Details &amp; Book
+                      </button>
+                    </div>
+                  </TiltCard3D>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {!hideFilterSection && (
+          <aside className="filter-panel filter-desktop" aria-label="Vehicle filters">
+            <FilterControls
+              idPrefix="desktop"
+              filterData={filterData}
+              onToggle={toggleFilter}
+              onClear={clearFilters}
+              activeCount={activeFilterCount}
+            />
+          </aside>
+        )}
+      </div>
+
+      {!hideViewMoreCarsBtn && (
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "2.5rem" }}>
+          <Link to="/OurCars" className="btn-brand">
+            Explore Full Fleet
+          </Link>
+        </div>
+      )}
+
+      {/* Accessible React Mobile Filter Drawer */}
+      <AnimatePresence>
+        {mobileFilterOpen && (
+          <motion.div
+            className="dd-modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileFilterOpen(false)}
+          >
+            <motion.div
+              className="dd-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Filter vehicles"
+              style={{ maxWidth: "460px" }}
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="dd-modal-header">
+                <h2 style={{ fontSize: "1.2rem", margin: 0 }}>Filter Vehicles</h2>
+                <button
+                  type="button"
+                  className="dd-close-btn"
+                  onClick={() => setMobileFilterOpen(false)}
+                  aria-label="Close filters"
+                >
+                  <FaTimes size={16} />
+                </button>
+              </div>
+              <div style={{ padding: "1.5rem" }}>
+                <FilterControls
+                  idPrefix="mobile"
+                  filterData={filterData}
+                  onToggle={toggleFilter}
+                  onClear={clearFilters}
+                  activeCount={activeFilterCount}
+                />
+                <button
+                  type="button"
+                  className="btn-brand btn-sm-dd"
+                  style={{ width: "100%", marginTop: "0.5rem" }}
+                  onClick={() => setMobileFilterOpen(false)}
+                >
+                  Show {filteredCars.length} Vehicle{filteredCars.length === 1 ? "" : "s"}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Accessible React Vehicle Detail Modal */}
+      <AnimatePresence>
+        {selectedCar && (
+          <motion.div
+            className="dd-modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCar(null)}
+          >
+            <motion.div
+              className="dd-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="vehicle-modal-title"
+              initial={{ scale: 0.94, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.94, opacity: 0, y: 20 }}
+              transition={{ type: "spring", stiffness: 280, damping: 26 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="dd-modal-header">
+                <div>
+                  <span className="eyebrow" style={{ marginBottom: "0.35rem" }}>{selectedCar.category}</span>
+                  <h2 id="vehicle-modal-title" style={{ fontSize: "1.45rem", margin: 0 }}>
+                    {selectedCar.brand} {selectedCar.model}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  className="dd-close-btn"
+                  onClick={() => setSelectedCar(null)}
+                  aria-label="Close vehicle details"
+                >
+                  <FaTimes size={16} />
+                </button>
+              </div>
+
+              <div className="dd-modal-body">
+                <div className="dd-modal-img-wrap">
+                  <img
+                    src={selectedCar.image}
+                    alt={`${selectedCar.brand} ${selectedCar.model}`}
+                    width="480"
+                    height="280"
+                  />
+                </div>
+                <div>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.7rem", marginBottom: "1.2rem" }}>
+                    <div className="glass-panel" style={{ padding: "0.7rem 0.9rem" }}>
+                      <small className="text-muted-dd" style={{ display: "block" }}>Starting Rate</small>
+                      <strong className="text-accent">₹{selectedCar.price.toLocaleString("en-IN")}/day</strong>
+                    </div>
+                    <div className="glass-panel" style={{ padding: "0.7rem 0.9rem" }}>
+                      <small className="text-muted-dd" style={{ display: "block" }}>Base Fare</small>
+                      <strong>{selectedCar.baseFare}</strong>
+                    </div>
+                    <div className="glass-panel" style={{ padding: "0.7rem 0.9rem" }}>
+                      <small className="text-muted-dd" style={{ display: "block" }}>Seating</small>
+                      <strong>{selectedCar.seats} Passengers</strong>
+                    </div>
+                    <div className="glass-panel" style={{ padding: "0.7rem 0.9rem" }}>
+                      <small className="text-muted-dd" style={{ display: "block" }}>Luggage</small>
+                      <strong>{selectedCar.luggage} Bags</strong>
+                    </div>
+                  </div>
+                  <ul className="package-list" style={{ marginBottom: "0.9rem" }}>
+                    {selectedCar.highlights.map((item) => (
+                      <li key={item}>
+                        <FaCheckCircle size={13} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-muted-dd" style={{ fontSize: "0.8rem", margin: 0 }}>
+                    * Excluding toll &amp; parking charges. Minimum 300 km/day applies for outstation trips.
+                  </p>
+                </div>
+              </div>
+
+              <div className="dd-modal-footer">
+                <button type="button" className="btn-ghost btn-sm-dd" onClick={() => setSelectedCar(null)}>
+                  Close
+                </button>
+                <a
+                  href={buildWhatsAppUrl(
+                    `Hello! I would like to book the ${selectedCar.brand} ${selectedCar.model} (₹${selectedCar.price.toLocaleString("en-IN")}/day).`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-brand btn-sm-dd"
+                >
+                  <FaWhatsapp size={16} aria-hidden="true" />
+                  Book on WhatsApp
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default AllCars;

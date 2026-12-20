@@ -1,148 +1,192 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import React from "react";
+import { motion } from "framer-motion";
 import {
   FaCarSide,
-  FaMapMarkerAlt,
+  FaLuggageCart,
   FaPlaneArrival,
-  FaClock,
-  FaBuilding,
-  FaSuitcaseRolling
-} from 'react-icons/fa'
+  FaRoute,
+  FaUserTie,
+  FaWhatsapp,
+} from "react-icons/fa";
+import TiltCard3D from "./ui/TiltCard3D";
+import {
+  arakuLandscape,
+  lambasingiImg,
+  odishaKonarkImg,
+  vizagAirportHero,
+  vizagCity,
+} from "../utils/images";
+import { buildWhatsAppUrl } from "../utils/siteConfig";
 
-const ROUTE_PATH = 'M 80 170 C 210 90, 360 200, 470 110 S 660 100, 820 150'
+const PICKUP_STEPS = [
+  {
+    num: "01",
+    title: "Arrive at Vizag Airport",
+    desc: "Step out of the arrivals terminal in Visakhapatnam without waiting in taxi queues.",
+    icon: FaPlaneArrival,
+  },
+  {
+    num: "02",
+    title: "Meet Your Driver at the Pickup Point",
+    desc: "Connect directly with your assigned driver coordinated through WhatsApp or phone.",
+    icon: FaUserTie,
+  },
+  {
+    num: "03",
+    title: "Get Into Your Pre-Arranged Vehicle",
+    desc: "Load your luggage comfortably into a clean, pre-booked AC sedan, SUV, or van.",
+    icon: FaLuggageCart,
+  },
+  {
+    num: "04",
+    title: "Enjoy a Comfortable Journey",
+    desc: "Head straight to your hotel, home, city destination, or hill-station getaway.",
+    icon: FaCarSide,
+  },
+];
 
-const steps = [
-  { label: 'Flight Arrival', icon: FaPlaneArrival },
-  { label: 'Driver Waiting', icon: FaClock },
-  { label: 'Comfortable Ride', icon: FaCarSide },
-  { label: 'Destination', icon: FaBuilding }
-]
+const POPULAR_ROUTES = [
+  {
+    title: "Vizag Airport → City & Hotels",
+    meta: "Visakhapatnam",
+    desc: "Direct doorstep drop across RK Beach, Rushikonda, city neighborhoods, and hotels.",
+    image: vizagCity,
+  },
+  {
+    title: "Vizag Airport → Araku Valley",
+    meta: "Hill Station Route",
+    desc: "Scenic private drive from the airport directly into the Eastern Ghats and Araku Valley.",
+    image: arakuLandscape,
+  },
+  {
+    title: "Vizag Airport → Lambasingi & Vanajangi",
+    meta: "Morning Trips",
+    desc: "Comfortable private rides for misty mountain viewpoints and sunrise escapes.",
+    image: lambasingiImg,
+  },
+  {
+    title: "Vizag Airport → Odisha Tours",
+    meta: "Regional Travel",
+    desc: "Multi-stop travel toward Konark, Puri, Bhubaneswar, and neighboring destinations.",
+    image: odishaKonarkImg,
+  },
+];
 
 const CarRouteAnimation = () => {
-  const [activeStep, setActiveStep] = useState(0)
-
-  useEffect(() => {
-    const stepDuration = 6000 / steps.length
-    const interval = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % steps.length)
-    }, stepDuration)
-
-    return () => clearInterval(interval)
-  }, [])
-
-  const Path = useMemo(
-    () => (
-      <>
-        <path
-          className="route-road"
-          d={ROUTE_PATH}
-          fill="none"
-          stroke="rgba(255,255,255,0.35)"
-          strokeWidth="14"
-          strokeLinecap="round"
-        />
-        <path
-          className="route-center"
-          d={ROUTE_PATH}
-          fill="none"
-          stroke="rgba(255,255,255,0.7)"
-          strokeWidth="4"
-          strokeDasharray="18 14"
-          strokeLinecap="round"
-        />
-      </>
-    ),
-    []
-  )
-
   return (
     <motion.section
-      className="route-section"
+      id="airport-pickup"
+      className="section-dd"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.85, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7 }}
+      aria-labelledby="airport-pickup-heading"
     >
-      <div className="route-card">
-        <div className="route-info">
-            <h2 className="route-title" style={{ fontFamily: 'Outfit' }}>Hassle-Free Airport Pickups</h2>
-            <p className="route-subtitle">
-              Experience seamless airport transfers. We track your flight, wait for you upon arrival, and ensure a premium, comfortable ride to your final destination in Visakhapatnam.
-            </p>
-          </div>
-        <div className="route-status">
-          {steps.map((step, idx) => {
-            const Icon = step.icon
-            const active = idx === activeStep
-            return (
-              <motion.div
-                key={step.label}
-                className={`route-stage ${active ? 'active' : ''}`}
-                animate={active ? { scale: [1, 1.05, 1] } : undefined}
-                transition={{ duration: 0.8, ease: 'easeInOut' }}
-              >
-                <div className="route-stage-icon">
-                  <Icon />
-                </div>
-                <div className="route-stage-label">{step.label}</div>
-              </motion.div>
-            )
-          })}
+      <div className="container-dd">
+        <div className="section-header-dd">
+          <span className="eyebrow">
+            <FaPlaneArrival size={13} aria-hidden="true" />
+            Featured Experience
+          </span>
+          <h2 id="airport-pickup-heading" className="section-title-dd">
+            Pickups from Vizag Airport, Hassle-Free.
+          </h2>
+          <p className="section-subtitle-dd">
+            A clear, simple arrival experience designed to take you from Visakhapatnam Airport straight to your destination in comfort.
+          </p>
         </div>
 
-        <div className="route-visual">
-          <svg
-            className="route-svg"
-            viewBox="0 0 900 220"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <defs>
-              <linearGradient id="routeGradient" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgba(37, 211, 102, 0.9)" />
-                <stop offset="100%" stopColor="rgba(255, 255, 255, 0.7)" />
-              </linearGradient>
-            </defs>
-            {Path}
-            
-            {/* Airport Start Point */}
-            <circle className="route-point" cx="80" cy="170" r="16" fill="var(--bg-dark)" stroke="var(--accent)" strokeWidth="3" />
-            <g transform="translate(70, 160)">
-               <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--accent)"><path d="M21,16V14L13,9V3.5A1.5,1.5 0 0,0 11.5,2A1.5,1.5 0 0,0 10,3.5V9L2,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L21,16Z"/></svg>
-            </g>
-            <text x="80" y="205" fill="white" fontSize="14" fontWeight="bold" textAnchor="middle" opacity="0.8">Airport</text>
-
-            {/* Destination End Point */}
-            <circle className="route-point" cx="820" cy="150" r="16" fill="var(--bg-dark)" stroke="var(--accent)" strokeWidth="3" />
-            <g transform="translate(810, 140)">
-               <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12,3L20,9V21H15V14H9V21H4V9L12,3Z"/></svg>
-            </g>
-            <text x="820" y="185" fill="white" fontSize="14" fontWeight="bold" textAnchor="middle" opacity="0.8">Destination</text>
-          </svg>
-
-          <motion.div
-            className="route-car"
-            animate={{
-              offsetDistance: ['0%', '100%'],
-              scale: [1, 1.04, 1],
-              rotate: [0, 3, -3, 0]
-            }}
-            transition={{
-              duration: 6,
-              ease: 'easeInOut',
-              repeat: Infinity,
-              repeatType: 'loop'
-            }}
-            whileHover={{ scale: 1.12 }}
-          >
-            <div className="route-car-inner" style={{ fontSize: '1.8rem', color: 'var(--accent)' }}>
-              <FaCarSide />
+        {/* Visual Split Storytelling Panel */}
+        <div className="airport-feature-panel">
+          <TiltCard3D className="airport-feature-visual" maxTilt={4}>
+            <img
+              src={vizagAirportHero}
+              alt="Visakhapatnam Airport arrivals pickup with chauffeur welcoming a passenger with luggage beside a white SUV"
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="675"
+            />
+            <div className="airport-feature-caption">
+              <span>Visakhapatnam Airport Arrivals</span>
+              <strong>Pre-arranged curbside pickup</strong>
             </div>
-          </motion.div>
+          </TiltCard3D>
+
+          <div className="airport-steps-vertical">
+            {PICKUP_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={step.num}
+                  className="airport-story-step"
+                  initial={{ opacity: 0, x: 18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                >
+                  <div className="airport-story-icon" aria-hidden="true">
+                    <Icon size={17} />
+                  </div>
+                  <div>
+                    <span className="airport-story-num">Step {step.num}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Popular Pickup Connections */}
+        <div className="airport-routes-grid" style={{ marginTop: "2.5rem" }}>
+          {POPULAR_ROUTES.map((route, idx) => (
+            <motion.div
+              key={route.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.07 }}
+            >
+              <TiltCard3D className="airport-route-card" maxTilt={6}>
+                <div className="airport-route-media">
+                  <img
+                    src={route.image}
+                    alt={route.title}
+                    loading="lazy"
+                    decoding="async"
+                    width="560"
+                    height="320"
+                  />
+                  <div className="tour-card-gradient" aria-hidden="true" />
+                  <span className="airport-route-dist">
+                    <FaRoute size={11} aria-hidden="true" />
+                    {route.meta}
+                  </span>
+                </div>
+                <div className="tour-card-body">
+                  <h3 style={{ fontSize: "1.08rem" }}>{route.title}</h3>
+                  <p style={{ fontSize: "0.88rem" }}>{route.desc}</p>
+                  <a
+                    href={buildWhatsAppUrl(`Hello, I would like to inquire about: ${route.title}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost btn-sm-dd"
+                    style={{ alignSelf: "flex-start" }}
+                  >
+                    <FaWhatsapp size={14} aria-hidden="true" />
+                    Request Quote
+                  </a>
+                </div>
+              </TiltCard3D>
+            </motion.div>
+          ))}
         </div>
       </div>
     </motion.section>
-  )
-}
+  );
+};
 
-export default CarRouteAnimation
+export default CarRouteAnimation;

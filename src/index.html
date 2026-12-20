@@ -2,53 +2,77 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070d19" />
+  <meta name="robots" content="index, follow" />
   <meta name="description"
-    content="Book car rentals in Vizag with ease. Choose from a wide selection of self-drive cars in Visakhapatnam. Trusted, affordable, and easy to book.">
-  <meta property="og:title" content="Vizag Car Rentals | Self Drive Cars in Visakhapatnam">
-  <meta property="og:description" content="Affordable and reliable car rentals in Vizag. Rent your ride now.">
-  <meta property="og:image" content="https://yourwebsite.com/images/share-preview.jpg">
-  <meta property="og:url" content="https://yourwebsite.com">
-  <title>Vizag Car Rentals | Affordable Self Drive Cars in Visakhapatnam</title>
-  <script type="module" src="./js/main.js"></script>
-  <script type="module" src="./main.jsx"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"> -->
+    content="Book premium car rentals, Vizag airport pickups, and curated tour packages to Araku Valley, Lambasingi, Vanajangi, Temples, and Odisha with Dream Destinations Travels." />
+  <meta property="og:title" content="Dream Destinations Travels | Luxury Car Rentals & Tour Packages in Vizag" />
+  <meta property="og:description"
+    content="Reliable chauffeur-driven cars, seamless Vizag airport pickups, and scenic tour packages across Andhra Pradesh and Odisha." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dream Destinations Travels" />
+  <meta property="og:url" content="https://dreamdestinationsonline.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dream Destinations Travels | Car Rentals & Tours in Vizag" />
+  <meta name="twitter:description"
+    content="Book reliable chauffeur-driven cars, airport pickups, and tour packages in Visakhapatnam." />
+  <link rel="canonical" href="https://dreamdestinationsonline.com/" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <title>Dream Destinations Travels | Luxury Car Rentals & Tour Packages in Vizag</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dd-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 
   <script type="application/ld+json">
-            {
-              "@context": "https://schema.org",
-              "@type": "CarRental",
-              "name": "Vizag Car Rentals",
-              "image": "https://yourwebsite.com/images/logo.png",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Main Road",
-                "addressLocality": "Visakhapatnam",
-                "addressRegion": "AP",
-                "postalCode": "530001",
-                "addressCountry": "IN"
-              },
-              "url": "https://yourwebsite.com",
-              "telephone": "+91-8790535149"
-            }
-            </script>
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "Dream Destinations Travels",
+      "url": "https://dreamdestinationsonline.com",
+      "telephone": "+918790535149",
+      "email": "dreamdestinationsonline@gmail.com",
+      "priceRange": "₹₹",
+      "areaServed": ["Visakhapatnam", "Araku Valley", "Lambasingi", "Vanajangi", "Odisha"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "14-170-1/9, near Saradapeetam, Chinnamushidiwada, Pendurthi",
+        "addressLocality": "Visakhapatnam",
+        "addressRegion": "Andhra Pradesh",
+        "postalCode": "531173",
+        "addressCountry": "IN"
+      }
+    }
+  </script>
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RHTT0C93Z"></script>
-  <!-- Gtag script filed added -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-9RHTT0C93Z');
   </script>
 </head>
 
 <body>
-  <div>
-    <div id="root"></div>
-  </div>
+  <div id="root"></div>
+  <script type="module" src="./main.jsx"></script>
 </body>
 
 </html>

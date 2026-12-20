@@ -1,69 +1,75 @@
-// centralized image exports
+// Centralized optimized WebP image exports
 
-import airportDreamDestinationLogo from "../Images/airportDreamDestinationLogo.png";
-import mainBackgroundImage from "../Images/mainBackgroundImage.png";
-import divisBeachImage from "../Images/divisBeachImage.jpg";
-import simhachalamTemple from "../Images/simhachalamTemple.jpg";
-import tenatiPark from "../Images/tenatiPark.jpg";
-import arakuImage from "../Images/arakuImage.jpg";
-import arakuLandscape from "../Images/arakuLandscape.jpg";
-import arakuWaterfalls from "../Images/arakuWaterfalls.jpg";
-import borraCaves from "../Images/borraCaves.jpg";
-import vizagCity from "../Images/vizagCity.jpg";
-import undrawContactUs from "../Images/undrawContactUs.png";
-import innovaCrystaCarwaleImage from "../Images/innovaCrystaCarwaleImage.webp";
+import mainFirstBgImage from "../Images/mainFirstBgImage.webp";
+import vizagAirportHero from "../Images/vizagAirportHero.webp";
+import coastalSuvHero from "../Images/coastalSuvHero.webp";
+import heroScenePickup from "../Images/heroScenePickup.webp";
+import heroSceneJourney from "../Images/heroSceneJourney.webp";
+import DreamDestinationLogo from "../Images/DreamDestinationLogo.webp";
+import undrawContactUs from "../Images/undrawContactUs.webp";
+
+// Destinations
+import arakuLandscape from "../Images/arakuLandscape.webp";
+import arakuImage from "../Images/arakuImage.webp";
+import arakuWaterfalls from "../Images/arakuWaterfalls.webp";
+import borraCaves from "../Images/borraCaves.webp";
+import vizagCity from "../Images/vizagCity.webp";
+import simhachalamTemple from "../Images/simhachalamTemple.webp";
+import tenatiPark from "../Images/tenatiPark.webp";
+import divisBeachImage from "../Images/divisBeachImage.webp";
+import yaradBeach from "../Images/yaradBeach.webp";
+import kailasgiriImage from "../Images/kailasgiriImage.webp";
+import lambasingiImg from "../Images/lambasingi.webp";
+import vanajangiImg from "../Images/vanajangi.webp";
+import vizagTempleImg from "../Images/vizagTemple.webp";
+import odishaKonarkImg from "../Images/odishaKonark.webp";
+
+// Fleet vehicles
+import carwalDzireImage from "../Images/carwaleDzireImage.webp";
+import amazeRedCar from "../Images/amazeRedCar.webp";
 import ertigaCarWaleImage from "../Images/ertigaCarWaleImage.webp";
-import amazeRedCar from "../Images/amazeRedCar.jpg";
-import carwalDzireImage from "../Images/carwaleDzireImage.jpg";
-import urbaniaVanImage from "../Images/urbaniaVanImage.jpg";
-import whatsUpIcon from "../Images/whatsUpIcon.png";
-
-// additional images used in car listing and elsewhere
-import carFilterIcon from "../Images/carFilterIcon.png";
-import seatsIcon from "../Images/seatsIcon.png";
-import luggageIcon from "../Images/luggageIcon.png";
-import fortunerCar from "../Images/fortunerCar.jpg";
-import volovoBus from "../Images/volovoBus.jpg";
-import memberIcon from "../Images/memberIcon.png";
-import searchLogo from "../Images/searchLogo.png";
-import toll from "../Images/toll.png";
-import grandVitaraCarImage from "../Images/grandVitaraCarImage.webp";
-import swiftVDICarwaleImage from "../Images/swiftVDICarwale.webp";
+import innovaCrystaCarwaleImage from "../Images/innovaCrystaCarwaleImage.webp";
 import innovaHycrosCarWaleImage from "../Images/innovaHycrosCarWaleImage.webp";
-import xuvCarImage from "../Images/xuvCarImage.webp";
-import DreamDestinationLogo from "../Images/DreamDestinationLogo.png";
-import dayMode from "../Images/dayMode.png";
+import fortunerCar from "../Images/fortunerCar.webp";
+import urbaniaVanImage from "../Images/urbaniaVanImage.webp";
+import volovoBus from "../Images/volovoBus.webp";
+
+// Icons
+import whatsUpIcon from "../Images/whatsUpIcon.webp";
+import memberIcon from "../Images/memberIcon.webp";
+import luggageIcon from "../Images/luggageIcon.webp";
 
 export {
-  airportDreamDestinationLogo,
-  mainBackgroundImage,
-  divisBeachImage,
-  simhachalamTemple,
-  tenatiPark,
-  arakuImage,
+  mainFirstBgImage,
+  vizagAirportHero,
+  coastalSuvHero,
+  heroScenePickup,
+  heroSceneJourney,
+  DreamDestinationLogo,
+  undrawContactUs,
   arakuLandscape,
+  arakuImage,
   arakuWaterfalls,
   borraCaves,
   vizagCity,
-  undrawContactUs,
-  innovaCrystaCarwaleImage,
-  ertigaCarWaleImage,
-  amazeRedCar,
+  simhachalamTemple,
+  tenatiPark,
+  divisBeachImage,
+  yaradBeach,
+  kailasgiriImage,
+  lambasingiImg,
+  vanajangiImg,
+  vizagTempleImg,
+  odishaKonarkImg,
   carwalDzireImage,
-  urbaniaVanImage,
-  whatsUpIcon,
-  carFilterIcon,
-  seatsIcon,
-  luggageIcon,
-  fortunerCar,
-  volovoBus,
-  memberIcon,
-  searchLogo,
-  toll,
-  grandVitaraCarImage,
-  swiftVDICarwaleImage,
+  amazeRedCar,
+  ertigaCarWaleImage,
+  innovaCrystaCarwaleImage,
   innovaHycrosCarWaleImage,
-  xuvCarImage,
-  DreamDestinationLogo,
-  dayMode
+  fortunerCar,
+  urbaniaVanImage,
+  volovoBus,
+  whatsUpIcon,
+  memberIcon,
+  luggageIcon,
 };

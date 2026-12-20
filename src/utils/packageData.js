@@ -1,24 +1,32 @@
-// data for individual tour packages and the list of packages used on the home page
+// Single source of truth for all tour packages (fixes missing imports & copy-paste descriptions)
 
 import {
   arakuLandscape,
+  arakuImage,
+  arakuWaterfalls,
+  borraCaves,
   vizagCity,
-  whatsUpIcon,
+  simhachalamTemple,
+  tenatiPark,
+  divisBeachImage,
+  yaradBeach,
+  kailasgiriImage,
+  lambasingiImg,
+  vanajangiImg,
+  vizagTempleImg,
+  odishaKonarkImg,
   amazeRedCar,
   carwalDzireImage,
   ertigaCarWaleImage,
   innovaCrystaCarwaleImage,
   urbaniaVanImage,
 } from "./images";
-import { siteConfig } from "./siteConfig";
 
-// common car package options used by several tour pages
-export const commonCarPackages = [
+const buildStandardVehicles = (destinationName) => [
   {
     name: "Honda Amaze",
     price: "₹ 5,000",
-    description:
-      "Accommodates 4 passengers. Comfortable ride for tour packages. Minimum 12 hours & 260 km.",
+    description: `Accommodates up to 4 passengers comfortably for your ${destinationName} trip. Minimum 12 hours & 260 km.`,
     pax: "4 Max",
     type: "Sedan",
     image: amazeRedCar,
@@ -26,178 +34,296 @@ export const commonCarPackages = [
   {
     name: "Swift Dzire",
     price: "₹ 5,000",
-    description:
-      "Accommodates 4 passengers. Comfortable ride for tour packages. Minimum 12 hours & 260 km.",
+    description: `Ideal AC sedan for 4 passengers exploring ${destinationName}. Minimum 12 hours & 260 km.`,
     pax: "4 Max",
     type: "Sedan",
     image: carwalDzireImage,
   },
   {
-    name: "Ertiga",
+    name: "Maruti Suzuki Ertiga",
     price: "₹ 6,500",
-    description:
-      "Accommodates 6 passengers. Comfortable ride for tour packages. Minimum 12 hours & 260 km.",
+    description: `Spacious 6-seater family MUV suited for scenic ${destinationName} routes. Minimum 12 hours & 260 km.`,
     pax: "6 Max",
-    type: "SUV",
+    type: "SUV / MUV",
     image: ertigaCarWaleImage,
   },
   {
-    name: "Innova Crysta",
+    name: "Toyota Innova Crysta",
     price: "₹ 8,000",
-    description:
-      "Accommodates 7 passengers. Comfortable ride for tour packages. Minimum 12 hours & 260 km.",
+    description: `Executive 7-seater SUV with effortless hill-climbing comfort for ${destinationName}. Minimum 12 hours & 260 km.`,
     pax: "7 Max",
-    type: "SUV",
+    type: "Premium SUV",
     image: innovaCrystaCarwaleImage,
   },
   {
-    name: "17 Seater",
+    name: "17-Seater Tempo Traveller",
     price: "₹ 10,000",
-    description:
-      "Accommodates 17 passengers. Comfortable ride for tour packages. Minimum 12 hours & 260 km.",
+    description: `Accommodates up to 17 passengers with generous luggage space — ideal for group ${destinationName} tours. Minimum 12 hours & 260 km.`,
     pax: "17 Max",
-    type: "Van",
+    type: "Group Van",
     image: urbaniaVanImage,
   },
 ];
 
-// specialized car packages for Odisha tour
 export const odishaCarPackages = [
   {
-    name: "Innova Crysta",
-    price: "Start from ₹ 9,000",
+    name: "Toyota Innova Crysta",
+    price: "From ₹ 9,000",
     description:
-      "Spacious and ideal for temple and coastal tours including Bhubaneswar, Konark, and Puri. Great for families.",
+      "Spacious executive SUV ideal for Bhubaneswar, Konark Sun Temple, and Jagannath Puri family journeys.",
     location: "Bhubaneswar / Puri",
     pax: "7 Max",
-    type: "SUV",
+    type: "Premium SUV",
     offer: null,
     image: innovaCrystaCarwaleImage,
   },
   {
-    name: "Ertiga",
-    price: "Start from ₹ 7,800",
+    name: "Maruti Suzuki Ertiga",
+    price: "From ₹ 7,800",
     description:
-      "Comfortable and budget-friendly option for heritage tours and scenic drives across Odisha’s top sites.",
+      "Comfortable and budget-friendly 6-seater option for heritage tours and scenic drives across Odisha.",
     location: "Bhubaneswar / Puri",
     pax: "6 Max",
-    type: "SUV",
-    offer: "Sale 10%",
+    type: "SUV / MUV",
+    offer: "Save 10%",
     image: ertigaCarWaleImage,
   },
   {
     name: "Honda Amaze",
-    price: "Start from ₹ 5,500",
+    price: "From ₹ 5,500",
     description:
-      "Perfect for couples or small groups exploring Sun Temple, Chilika Lake, and Bhubaneswar temples.",
+      "Smooth sedan perfect for couples or small groups visiting Sun Temple, Chilika Lake, and temples.",
     location: "Bhubaneswar",
     pax: "4 Max",
     type: "Sedan",
-    offer: "Sale 10%",
+    offer: "Save 10%",
     image: amazeRedCar,
   },
   {
     name: "Swift Dzire",
-    price: "Start from ₹ 5,300",
+    price: "From ₹ 5,300",
     description:
-      "Affordable sedan for full-day Odisha sightseeing and city explorations.",
+      "Dependable AC sedan for full-day Odisha sightseeing, airport pickups, and temple visits.",
     location: "Bhubaneswar",
     pax: "4 Max",
     type: "Sedan",
-    offer: "Sale 10%",
+    offer: "Save 10%",
     image: carwalDzireImage,
   },
 ];
 
-// metadata for each package page and home travel links
 export const packages = {
   araku: {
+    key: "araku",
     path: "/araku-package",
-    title: "Araku Tour Packages",
-    description:
-      "Discover the serene beauty of Araku Valley with our exclusive tour packages. Explore misty hills, coffee plantations, and tribal culture. Choose from a variety of comfortable car options for a personalized travel experience.",
-    carPackages: commonCarPackages,
-    contactButtonImage: whatsUpIcon,
+    duration: "Full Day · ~260 km",
+    elevation: "911 m Elevation",
+    bestTime: "Oct – Mar",
+    title: "Araku Valley Tour Packages",
+    subtitle:
+      "Discover misty Eastern Ghats peaks, Borra Caves, lush coffee estates, cascading waterfalls, and tribal heritage in private chauffeur-driven comfort.",
+    heroImage: arakuLandscape,
+    gallery: [arakuLandscape, arakuImage, arakuWaterfalls, borraCaves],
+    highlights: [
+      "Borra Caves limestone caverns",
+      "Ananthagiri Coffee Plantations",
+      "Katiki & Chaparai Waterfalls",
+      "Tribal Museum & Padmapuram Gardens",
+      "Galikonda Viewpoint scenic drive",
+    ],
+    inclusions: [
+      "Private AC vehicle with hill-trained chauffeur",
+      "Flexible Vizag pickup & drop-off",
+      "Fuel charges for base distance (260 km)",
+      "Transparent billing — no hidden fees",
+    ],
+    carPackages: buildStandardVehicles("Araku Valley"),
   },
   lambasingi: {
+    key: "lambasingi",
     path: "/lambasingi-package",
+    duration: "Full Day · ~260 km",
+    elevation: "1,025 m Elevation",
+    bestTime: "Nov – Feb",
     title: "Lambasingi Tour Packages",
-    description:
-      "Explore the misty hills of Lambasingi, often called the \"Kashmir of Andhra Pradesh\". Enjoy cool weather, scenic beauty, and peaceful nature. Our tour packages provide reliable transportation and experienced local drivers.",
-    carPackages: commonCarPackages,
-    contactButtonImage: whatsUpIcon,
+    subtitle:
+      'Escape to the "Kashmir of Andhra Pradesh" — silver misty mornings, cool mountain air, golden valleys, and peaceful pine-lined roads.',
+    heroImage: lambasingiImg,
+    gallery: [lambasingiImg, arakuLandscape, arakuWaterfalls],
+    highlights: [
+      "Lambasingi sunrise mist viewpoint",
+      "Kothapalli Waterfalls",
+      "Strawberry & pepper plantations",
+      "Tajangi Reservoir scenic stop",
+      "Chintapalli ghat road drive",
+    ],
+    inclusions: [
+      "Early-morning dispatch for sunrise mist",
+      "Experienced Eastern Ghats hill driver",
+      "Private sanitized AC vehicle",
+      "Customizable photo stops along ghat road",
+    ],
+    carPackages: buildStandardVehicles("Lambasingi"),
   },
   vanajangi: {
+    key: "vanajangi",
     path: "/vanajangi-package",
-    title: "Vanajangi Tour Packages",
-    description:
-      "Escape to Vanajangi, a hidden gem in the Eastern Ghats known for spectacular sunrise views above the clouds. Ideal for trekkers and photographers seeking a tranquil adventure.",
-    carPackages: commonCarPackages,
-    contactButtonImage: whatsUpIcon,
+    duration: "Full Day · ~260 km",
+    elevation: "1,036 m Elevation",
+    bestTime: "Oct – Feb",
+    title: "Vanajangi Sunrise Tour Packages",
+    subtitle:
+      "Witness surreal sunrise rays piercing a sea of clouds above the Eastern Ghats. A dream escape for photographers, trekkers, and weekend explorers.",
+    heroImage: vanajangiImg,
+    gallery: [vanajangiImg, lambasingiImg, borraCaves],
+    highlights: [
+      "Vanajangi Hill sunrise above the clouds",
+      "Paderu coffee valley trail",
+      "Chaparai cascading stream",
+      "Optional Borra Caves detour",
+      "Peaceful ridge photography spots",
+    ],
+    inclusions: [
+      "2:00 AM–3:00 AM safe dawn departure option",
+      "Hill-experienced chauffeur & reliable AC cab",
+      "Direct pickup from Vizag hotels, station, or airport",
+      "Zero rush itinerary with breakfast stop",
+    ],
+    carPackages: buildStandardVehicles("Vanajangi"),
   },
   temple: {
+    key: "temple",
     path: "/temple-package",
+    duration: "Half / Full Day",
+    elevation: "Sacred Coastal Circuit",
+    bestTime: "Year-Round",
     title: "Visakhapatnam Temple Tour Packages",
-    description:
-      "Discover Vizag’s spiritual side by visiting temples like Simhachalam, Kanaka Mahalakshmi, and ISKCON. These guided temple tours offer peaceful and culturally rich experiences across the city.",
-    carPackages: commonCarPackages,
-    contactButtonImage: whatsUpIcon,
+    subtitle:
+      "Experience spiritual serenity across Visakhapatnam's revered temples — ancient hill architecture, peaceful darshans, and thoughtful senior-friendly pacing.",
+    heroImage: vizagTempleImg,
+    gallery: [vizagTempleImg, simhachalamTemple, vizagCity],
+    highlights: [
+      "Simhachalam Varaha Lakshmi Narasimha Temple",
+      "Sri Kanaka Mahalakshmi Temple",
+      "ISKCON Temple overlooking the coast",
+      "Kali Temple on Beach Road",
+      "Sampath Vinayagar Temple",
+    ],
+    inclusions: [
+      "Comfortable AC vehicle ideal for families & elders",
+      "Patient chauffeur familiar with temple timings",
+      "Door-to-door Vizag hotel/airport pickup",
+      "Flexible schedule for special poojas",
+    ],
+    carPackages: buildStandardVehicles("Vizag Temple Tour"),
   },
   vizagTour: {
+    key: "vizagTour",
     path: "/vizag-tour-package",
-    title: "Visakhapatnam City Sightseeing Tour Packages",
-    description:
-      "Explore Vizag’s top attractions including RK Beach, Kailasagiri, and Submarine Museum. These full-day city tours offer a vibrant blend of culture, coastlines, and urban charm.",
-    images: [tenatiPark, simhachalamTemple, divisBeachImage],
-    carPackages: commonCarPackages,
-    contactButtonImage: whatsUpIcon,
+    duration: "Full Day · City Circuit",
+    elevation: "Bay of Bengal Coast",
+    bestTime: "Year-Round",
+    title: "Visakhapatnam City Sightseeing",
+    subtitle:
+      "Discover the coastal soul of Vizag — panoramic hilltops, golden beaches, naval museums, lush parks, and vibrant evening seaside promenades.",
+    heroImage: vizagCity,
+    gallery: [vizagCity, yaradBeach, kailasgiriImage, tenatiPark, divisBeachImage],
+    highlights: [
+      "RK Beach & INS Kursura Submarine Museum",
+      "Kailasagiri hilltop ropeway & coastal vista",
+      "Rushikonda & secluded Yarada Beach",
+      "Tenneti Park cliffside sea views",
+      "TU-142 Aircraft Museum & Simhachalam",
+    ],
+    inclusions: [
+      "Private AC car for relaxed full-day exploration",
+      "Local driver-guide knowing best sunset spots",
+      "Pickup & drop at airport, rail station, or hotel",
+      "Clear per-day pricing without surprises",
+    ],
+    carPackages: buildStandardVehicles("Vizag City Sightseeing"),
   },
   odisha: {
+    key: "odisha",
     path: "/odisha-package",
-    title: "Odisha Full Tour Packages",
-    description:
-      "Discover the cultural and natural wonders of Odisha with our all-inclusive tour packages. From the iconic Konark Sun Temple and Jagannath Puri to serene Chilika Lake and tribal heritage, travel in comfort with local drivers and well-maintained vehicles.",
-    heroImage:
-      "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sun_temple_Konark.jpg",
+    duration: "Multi-Day / Full Day",
+    elevation: "Eastern Heritage Belt",
+    bestTime: "Oct – Mar",
+    title: "Odisha Heritage Tour Packages",
+    subtitle:
+      "Explore timeless architectural wonders and serene coastal lakes — from the golden stone chariots of Konark to Jagannath Puri, Chilika Lake, and Bhubaneswar.",
+    heroImage: odishaKonarkImg,
+    gallery: [odishaKonarkImg, vizagTempleImg, divisBeachImage],
+    highlights: [
+      "Konark Sun Temple UNESCO heritage site",
+      "Sri Jagannath Temple & Golden Beach, Puri",
+      "Chilika Lake dolphin & lagoon cruise",
+      "Lingaraj Temple & Khandagiri Caves, Bhubaneswar",
+      "Optional Koraput & Duduma Waterfalls circuit",
+    ],
+    inclusions: [
+      "Long-distance executive chauffeur & clean AC cab",
+      "Interstate permit coordination & guidance",
+      "Customizable 1–4 day heritage itinerary",
+      "10% seasonal savings on select sedans & MUVs",
+    ],
     carPackages: odishaCarPackages,
   },
 };
 
-// an array suitable for the home page card grid
 export const travelPlaces = [
   {
-    title: "Araku Valley",
+    key: "araku",
+    titleKey: "travelPlaces.araku.title",
+    descKey: "travelPlaces.araku.description",
     img: arakuLandscape,
-    description:
-      "Araku Valley is a scenic hill station in the Eastern Ghats, known for coffee plantations, tribal culture, and lush waterfalls. A peaceful retreat just hours from Visakhapatnam.",
+    tag: "Hill Station",
+    meta: "260 km · Full Day",
     path: packages.araku.path,
   },
   {
-    title: "Lambasingi",
-    img: "https://lightsalmon-okapi-437889.hostingersite.com/wp-content/uploads/2025/03/Misty-Lambasingi.jpg",
-    description:
-      "Lambasingi is a charming village with misty mornings, cool temperatures, and lush landscapes. Known as the 'Kashmir of Andhra', it's a unique winter destination in South India.",
+    key: "lambasingi",
+    titleKey: "travelPlaces.lambasingi.title",
+    descKey: "travelPlaces.lambasingi.description",
+    img: lambasingiImg,
+    tag: "Misty Escape",
+    meta: "100 km · Dawn Trip",
     path: packages.lambasingi.path,
   },
   {
-    title: "Vanajangi",
-    img: "https://lightsalmon-okapi-437889.hostingersite.com/wp-content/uploads/2025/03/30-VZ-VANJANGI.jpg",
-    description:
-      "Vanajangi offers breathtaking sunrise views above the clouds. Nestled in the Eastern Ghats, it's a serene trekker’s paradise and perfect for nature photography and quiet escapes.",
+    key: "vanajangi",
+    titleKey: "travelPlaces.vanajangi.title",
+    descKey: "travelPlaces.vanajangi.description",
+    img: vanajangiImg,
+    tag: "Sunrise Peak",
+    meta: "110 km · Cloud View",
     path: packages.vanajangi.path,
   },
   {
-    title: "Visakhapatnam Temple Tour Packages",
-    img: "https://lightsalmon-okapi-437889.hostingersite.com/wp-content/uploads/2025/03/download-3.jpg",
-    description:
-      "Discover Vizag’s spiritual side by visiting temples like Simhachalam, Kanaka Mahalakshmi, and ISKCON. These guided temple tours offer peaceful and culturally rich experiences across the city.",
+    key: "temple",
+    titleKey: "travelPlaces.temple.title",
+    descKey: "travelPlaces.temple.description",
+    img: vizagTempleImg,
+    tag: "Spiritual",
+    meta: "Vizag Circuit",
     path: packages.temple.path,
   },
   {
-    title: "Visakhapatnam City Sightseeing Tour Packages",
+    key: "vizagTour",
+    titleKey: "travelPlaces.vizagTour.title",
+    descKey: "travelPlaces.vizagTour.description",
     img: vizagCity,
-    description:
-      "Explore Vizag’s top attractions including RK Beach, Kailasagiri, and Submarine Museum. These full-day city tours offer a vibrant blend of culture, coastlines, and urban charm.",
+    tag: "Coastal City",
+    meta: "Full Day Sightseeing",
     path: packages.vizagTour.path,
+  },
+  {
+    key: "odisha",
+    titleKey: "travelPlaces.odisha.title",
+    descKey: "travelPlaces.odisha.description",
+    img: odishaKonarkImg,
+    tag: "Heritage",
+    meta: "Konark · Puri · Chilika",
+    path: packages.odisha.path,
   },
 ];

@@ -1,5 +1,4 @@
-// centralized translation strings for supported languages
-// the structure mirrors the key path used by `t()` helper
+// Centralized, verified translation strings for supported languages (en, hi, te)
 
 export const translationStrings = {
   en: {
@@ -14,84 +13,101 @@ export const translationStrings = {
     button: {
       contactUs: 'Contact Us',
       travelPackages: 'Travel Packages',
+      explorePackages: 'Explore Packages',
       budgetFriendly: 'Budget Friendly',
+      bookNow: 'Book Now',
+      viewMoreCars: 'Explore Full Fleet',
     },
     home: {
       subtitle:
-        'Experience stress-free travel with reliable airport pickups and personalized service, wherever you go.',
+        'Experience stress-free travel with reliable airport pickups, luxury chauffeur-driven vehicles, and unforgettable coastal-to-hilltop journeys across Andhra Pradesh & Odisha.',
       mainTitle: 'Pickups from Vizag Airport, Hassle-Free',
       airportDescription:
         'Skip the usual rental process and enjoy seamless, on-time airport pickups. No lines, no delays — just reliable, comfortable rides waiting when you land.',
+      heroBadge: 'Coastal Dusk to Misty Peaks',
+      heroTag: 'Luxury Fleet',
     },
     contact: {
       title: 'Contact Dream Destinations Travels',
       intro:
-        "Welcome to Dream Destinations Travels! We specialize in providing reliable and comfortable car rental services to make your journeys memorable. Whether you're planning a business trip or a leisure getaway, our fleet is ready to serve you.",
+        "Welcome to Dream Destinations Travels! We specialize in reliable, chauffeur-driven car rentals, airport transfers, and curated tour packages across Visakhapatnam, Araku Valley, and beyond.",
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       addressLabel: 'Address',
       ourLocation: 'Our Location',
+      formTitle: 'Send a Quick Inquiry',
+    },
+    footer: {
+      tagline:
+        'Your trusted partner for chauffeur-driven cars, seamless airport transfers, and unforgettable journeys across Visakhapatnam, Araku, and Odisha.',
+      quickLinks: 'Quick Links',
+      packages: 'Tour Packages',
+      contact: 'Contact',
     },
     packages: {
       araku: {
         title: 'Araku Tour Packages',
         description:
-          'Discover the serene beauty of Araku Valley with our exclusive tour packages. Explore misty hills, coffee plantations, and tribal culture. Choose from a variety of comfortable car options for a personalized travel experience.',
+          'Discover the serene beauty of Araku Valley with our curated tour packages. Explore misty hills, Borra Caves, coffee plantations, and tribal culture in comfort.',
       },
       lambasingi: {
         title: 'Lambasingi Tour Packages',
         description:
-          'Explore the misty hills of Lambasingi, often called the "Kashmir of Andhra Pradesh". Enjoy cool weather, scenic beauty, and peaceful nature. Our tour packages provide reliable transportation and experienced local drivers.',
+          'Explore the misty hills of Lambasingi, often called the "Kashmir of Andhra Pradesh". Enjoy cool weather, scenic beauty, and peaceful nature with experienced hill drivers.',
       },
       vanajangi: {
         title: 'Vanajangi Tour Packages',
         description:
-          'Escape to Vanajangi, a hidden gem in the Eastern Ghats known for spectacular sunrise views above the clouds. Ideal for trekkers and photographers seeking a tranquil adventure.',
+          'Escape to Vanajangi, a hidden gem in the Eastern Ghats known for spectacular sunrise views above the clouds. Ideal for trekkers and nature photographers.',
       },
       temple: {
         title: 'Visakhapatnam Temple Tour Packages',
         description:
-          'Discover Vizag’s spiritual side by visiting temples like Simhachalam, Kanaka Mahalakshmi, and ISKCON. These guided temple tours offer peaceful and culturally rich experiences across the city.',
+          'Discover Vizag’s spiritual heritage by visiting Simhachalam, Sri Kanaka Mahalakshmi, ISKCON, and sacred coastal shrines in comfortable AC vehicles.',
       },
       vizagTour: {
         title: 'Visakhapatnam City Sightseeing Tour Packages',
         description:
-          'Explore Vizag’s top attractions including RK Beach, Kailasagiri, and Submarine Museum. These full-day city tours offer a vibrant blend of culture, coastlines, and urban charm.',
+          'Explore Vizag’s top attractions including RK Beach, Kailasagiri, Submarine Museum, Rushikonda, and Yarada Beach with a full-day private city tour.',
       },
       odisha: {
         title: 'Odisha Full Tour Packages',
         description:
-          'Discover the cultural and natural wonders of Odisha with our all-inclusive tour packages. From the iconic Konark Sun Temple and Jagannath Puri to serene Chilika Lake and tribal heritage, travel in comfort with local drivers and well-maintained vehicles.',
+          'Discover the cultural and natural wonders of Odisha — from Konark Sun Temple and Jagannath Puri to Chilika Lake and Bhubaneswar — in complete comfort.',
       },
     },
     travelPlaces: {
       araku: {
         title: 'Araku Valley',
         description:
-          'Araku Valley is a scenic hill station in the Eastern Ghats, known for coffee plantations, tribal culture, and lush waterfalls. A peaceful retreat just hours from Visakhapatnam.',
+          'A scenic hill station in the Eastern Ghats famed for coffee plantations, Borra Caves, waterfalls, and vibrant tribal culture.',
       },
       lambasingi: {
         title: 'Lambasingi',
         description:
-          "Lambasingi is a charming village with misty mornings, cool temperatures, and lush landscapes. Known as the 'Kashmir of Andhra', it's a unique winter destination in South India.",
+          'Known as the "Kashmir of Andhra Pradesh", Lambasingi offers misty mornings, cool temperatures, and tranquil pine-covered hills.',
       },
       vanajangi: {
         title: 'Vanajangi',
         description:
-          "Vanajangi offers breathtaking sunrise views above the clouds. Nestled in the Eastern Ghats, it's a serene trekker’s paradise and perfect for nature photography and quiet escapes.",
+          'A breathtaking Eastern Ghats ridge famous for surreal sunrise views floating above a sea of clouds.',
       },
       temple: {
-        title: 'Visakhapatnam Temple Tour Packages',
+        title: 'Vizag Temple Tour',
         description:
-          'Discover Vizag’s spiritual side by visiting temples like Simhachalam, Kanaka Mahalakshmi, and ISKCON. These guided temple tours offer peaceful and culturally rich experiences across the city.',
+          'Experience spiritual serenity visiting Simhachalam, Kanaka Mahalakshmi, ISKCON, and revered heritage shrines around Visakhapatnam.',
       },
       vizagTour: {
-        title: 'Visakhapatnam City Sightseeing Tour Packages',
+        title: 'Vizag City Sightseeing',
         description:
-          'Explore Vizag’s top attractions including RK Beach, Kailasagiri, and Submarine Museum. These full-day city tours offer a vibrant blend of culture, coastlines, and urban charm.',
+          'Full-day coastal sightseeing spanning RK Beach, Kailasagiri, Submarine Museum, Tenneti Park, and Yarada Beach.',
+      },
+      odisha: {
+        title: 'Odisha Heritage Tour',
+        description:
+          'Journey through Konark Sun Temple, Jagannath Puri, Bhubaneswar, and Chilika Lake with seasoned regional chauffeurs.',
       },
     },
-    // add more sections / keys as you convert other pages/components
   },
   hi: {
     nav: {
@@ -105,81 +121,99 @@ export const translationStrings = {
     button: {
       contactUs: 'संपर्क करें',
       travelPackages: 'यात्रा पैकेज',
+      explorePackages: 'पैकेज देखें',
       budgetFriendly: 'बजट के अनुकूल',
+      bookNow: 'अभी बुक करें',
+      viewMoreCars: 'सभी कारें देखें',
     },
     home: {
       subtitle:
-        'विश्वसनीय एयरपोर्ट पिकअप और व्यक्तिगत सेवा के साथ तनाव-मुक्त यात्रा का अनुभव करें, जहां भी आप जाएं।',
+        'विश्वसनीय एयरपोर्ट पिकअप, आरामदायक कारों और व्यक्तिगत सेवा के साथ आंध्र प्रदेश और ओडिशा में तनाव-मुक्त यात्रा का अनुभव करें।',
       mainTitle: 'विशाखापत्तनम एयरपोर्ट से पिकअप, बिना परेशानी के',
       airportDescription:
-        'साधारण किराये की प्रक्रिया को छोड़ दें और निर्बाध, समय पर एयरपोर्ट पिकअप का आनंद लें। कोई लाइन नहीं, कोई देरी नहीं – बस आपके उतरने पर विश्वसनीय, आरामदायक राइड्स।',
+        'साधारण किराये की प्रक्रिया को छोड़ दें और निर्बाध, समय पर एयरपोर्ट पिकअप का आनंद लें। कोई लाइन नहीं, कोई देरी नहीं।',
+      heroBadge: 'समुद्री तट से धुंध भरी पहाड़ियों तक',
+      heroTag: 'प्रीमियम फ्लीट',
     },
     contact: {
       title: 'ड्रीम डेस्टिनेशंस ट्रैवल्स से संपर्क करें',
       intro:
-        'ड्रीम डेस्टिनेशंस ट्रैवल्स में आपका स्वागत है! हम आपकी यात्राओं को यादगार बनाने के लिए विश्वसनीय और आरामदायक कार रेंटल सेवाएँ प्रदान करने में विशेषज्ञ हैं। चाहे आप एक व्यवसाय यात्रा की योजना बना रहे हों या एक अवकाश गेटवे, हमारा बेड़ा आपकी सेवा के लिए तैयार है।',
+        'ड्रीम डेस्टिनेशंस ट्रैवल्स में आपका स्वागत है! हम विशाखापत्तनम, अराकू वैली और ओडिशा में विश्वसनीय और आरामदायक कार रेंटल सेवाएँ प्रदान करते हैं।',
       emailLabel: 'ईमेल',
       phoneLabel: 'फोन',
       addressLabel: 'पता',
       ourLocation: 'हमारा स्थान',
+      formTitle: 'तुरंत पूछताछ भेजें',
+    },
+    footer: {
+      tagline:
+        'विशाखापत्तनम, अराकू और ओडिशा में विश्वसनीय कार रेंटल और यादगार यात्राओं के लिए आपका भरोसेमंद साथी।',
+      quickLinks: 'त्वरित लिंक',
+      packages: 'टूर पैकेज',
+      contact: 'संपर्क',
     },
     packages: {
       araku: {
         title: 'अराकू टूर पैकेज',
         description:
-          'हमारे विशेष टूर पैकेज के साथ अराकू वैली की शांत सुंदरता की खोज करें। कोहरे से भरे पहाड़, कॉफी की बागान और जनजातीय संस्कृति का अनुभव करें। एक व्यक्तिगत यात्रा अनुभव के लिए कई आरामदायक कार विकल्पों में से चुनें।',
+          'हमारे विशेष टूर पैकेज के साथ अराकू वैली, बोर्रा गुफाएं, कॉफी बागान और जलप्रपातों की शांत सुंदरता की खोज करें।',
       },
       lambasingi: {
         title: 'लंबासिंगी टूर पैकेज',
         description:
-          'लंबासिंगी के कोहरे से भरे पहाड़ों का अन्वेषण करें, जिसे अक्सर "आंध्र प्रदेश का कश्मीर" कहा जाता है। ठंडा मौसम, सुन्दर दृश्यों और शांत प्रकृति का आनंद लें। हमारे टूर पैकेज विश्वसनीय परिवहन और अनुभवी स्थानीय चालकों प्रदान करते हैं।',
+          '"आंध्र प्रदेश का कश्मीर" कहलाने वाले लंबासिंगी के कोहरे से भरे पहाड़ों और ठंडे मौसम का आनंद लें।',
       },
       vanajangi: {
-        title: 'वनजानगी टूर पैकेज',
+        title: 'वनजांगी टूर पैकेज',
         description:
-          'पूर्वी घाटों के एक छिपे हुए रत्न, वनजानगी की खोज करें, जो बादलों के ऊपर शानदार सूर्योदय दृश्यों के लिए जाना जाता है। शांत साहसिक चाहने वालों और फोटोग्राफरों के लिए आदर्श।',
+          'पूर्वी घाटों के छिपे हुए रत्न वनजांगी में बादलों के ऊपर शानदार सूर्योदय का अनुभव करें।',
       },
       temple: {
         title: 'विशाखापत्तनम मंदिर टूर पैकेज',
         description:
-          'सिम्हाचलम, कनाका महालक्ष्मी और इस्कॉन जैसे मंदिरों का दौरा करके विजाग का आध्यात्मिक पक्ष खोजें। ये निर्देशित मंदिर यात्रा शहर भर में शांत और सांस्कृतिक रूप से समृद्ध अनुभव प्रदान करती हैं।',
+          'सिम्हाचलम, कनका महालक्ष्मी और इस्कॉन जैसे प्रमुख मंदिरों के दर्शन के लिए आरामदायक एसी कार पैकेज।',
       },
       vizagTour: {
-        title: 'विशाखापत्तनम सिटी साईटसीइंग टूर पैकेज',
+        title: 'विशाखापत्तनम सिटी साइटसीइंग टूर पैकेज',
         description:
-          'आरके बीच, कैलासगिरी और सबमरीन म्यूज़ियम सहित विजाग के प्रमुख आकर्षणों का अन्वेषण करें। ये पूर्ण दिवस के शहर पर्यटन संस्कृति, तटरेखा और शहरी आकर्षण का जीवंत मिश्रण प्रदान करते हैं।',
+          'आरके बीच, कैलासगिरी, सबमरीन म्यूज़ियम और यारदा बीच सहित विजाग के प्रमुख आकर्षणों की पूर्ण दिवस यात्रा।',
       },
       odisha: {
         title: 'ओडिशा फुल टूर पैकेज',
         description:
-          'हमारे ऑल-इंक्लूसिव टूर पैकेज के साथ ओडिशा के सांस्कृतिक और प्राकृतिक चमत्कारों की खोज करें। प्रतिष्ठित कोणार्क सूर्य मंदिर और जगन्नाथ पुरी से लेकर शांत चिलिका झील और जनजातीय विरासत तक, स्थानीय चालकों और अच्छी तरह रखे गए वाहनों के साथ आराम से यात्रा करें।',
+          'कोणार्क सूर्य मंदिर, जगन्नाथ पुरी, चिलिका झील और भुवनेश्वर की सांस्कृतिक और प्राकृतिक यात्रा।',
       },
     },
     travelPlaces: {
       araku: {
         title: 'अराकू वैली',
         description:
-          'अराकू वैली पूर्वी घाटों में एक सुरम्य हिल स्टेशन है, जो कॉफी प्लांटेशन, जनजातीय संस्कृति और हरित जलप्रपातों के लिए जाना जाता है। विशाखापत्तनम से केवल घंटों की दूरी पर शांत विश्राम।',
+          'कॉफी बागान, बोर्रा गुफाएं और हरित जलप्रपातों के लिए प्रसिद्ध पूर्वी घाटों का सुंदर हिल स्टेशन।',
       },
       lambasingi: {
         title: 'लंबासिंगी',
         description:
-          "लंबासिंगी एक आकर्षक गाँव है जहाँ कोहरे भरी सुबहें, ठंडी तापमान और हरी भरी परिदृश्य हैं। 'आंध्र का कश्मीर' कहा जाने वाला यह दक्षिण भारत में शीतकालीन गंतव्य है।", 
+          'कोहरे भरी सुबहों और ठंडी वादियों वाला "आंध्र का कश्मीर"।',
       },
       vanajangi: {
-        title: 'वनजानगी',
+        title: 'वनजांगी',
         description:
-          'वनजानगी बादलों के ऊपर सांस रोक देने वाले सूर्योदय दृश्यों की पेशकश करता है। पूर्वी घाटों में स्थित, यह एक शांत ट्रेकर्स का स्वर्ग है और प्रकृति फोटोग्राफी और शांत पल के लिए आदर्श है।',
+          'बादलों के ऊपर शानदार सूर्योदय दृश्यों के लिए प्रसिद्ध शांत पर्वतीय स्थल।',
       },
       temple: {
-        title: 'विशाखापत्तनम मंदिर टूर पैकेज',
+        title: 'विजाग मंदिर टूर',
         description:
-          'सिम्हाचलम, कनาคา महालक्ष्मी और इस्कॉन जैसे मंदिरों का दौरा करके विजाग का आध्यात्मिक पक्ष खोजें। ये निर्देशित मंदिर यात्रा शहर भर में शांत और सांस्कृतिक रूप से समृद्ध अनुभव प्रदान करती हैं।',
+          'सिम्हाचलम, कनका महालक्ष्मी और इस्कॉन जैसे मंदिरों के दर्शन के साथ आध्यात्मिक यात्रा।',
       },
       vizagTour: {
-        title: 'विशाखापत्तनम सिटी साईटसीइंग टूर पैकेज',
+        title: 'विजाग सिटी दर्शन',
         description:
-          'आरके बीच, कैलासगिरी और सबमरीन म्यूज़ियम सहित विजाग के प्रमुख आकर्षणों का अन्वेषण करें। ये पूर्ण दिवस के शहर पर्यटन संस्कृति, तटरेखा और शहरी आकर्षण का जीवंत मिश्रण प्रदान करते हैं।',
+          'आरके बीच, कैलासगिरी और सबमरीन म्यूज़ियम सहित संपूर्ण तटीय शहर यात्रा।',
+      },
+      odisha: {
+        title: 'ओडिशा हेरिटेज टूर',
+        description:
+          'कोणार्क, पुरी, चिलिका झील और भुवनेश्वर की आरामदायक सड़क यात्रा।',
       },
     },
   },
@@ -195,23 +229,100 @@ export const translationStrings = {
     button: {
       contactUs: 'మమ్మల్ని సంప్రదించండి',
       travelPackages: 'ట్రావెల్ ప్యాకేజీలు',
+      explorePackages: 'ప్యాకేజీలను చూడండి',
       budgetFriendly: 'బడ్జెట్ ఫ్రెండ్లీ',
+      bookNow: 'ఇప్పుడే బుక్ చేయండి',
+      viewMoreCars: 'మరిన్ని కార్లు చూడండి',
     },
     home: {
       subtitle:
-        'నమ్మకమైన ఎయిర్‌పోర్ట్ పికప్‌లు మరియు వ్యక్తిగత సేవతో ఒత్తిడి-రహితం ప్రయాణాన్ని అనుభవించండి, మీరు ఎక్కడికైనా వెళ్ళినా.',
+        'నమ్మకమైన ఎయిర్‌పోర్ట్ పికప్‌లు మరియు ప్రీమియం కార్లతో విశాఖపట్నం, అరకు మరియు ఒడిశాలో సౌకర్యవంతమైన ప్రయాణాన్ని ఆస్వాదించండి.',
       mainTitle: 'విజాగ్ ఎయిర్‌పోర్ట్ నుండి పికప్‌లు, ఎటువంటి బాధలేకుండా',
       airportDescription:
-        'సాధారణ అద్దె ప్రక్రియను వదిలివేయండి మరియు ఆన్‑టైమ్ ఎయిర్‌పోర్ట్ పికప్‌లను అనుభవించండి. లైన్లు లేవు, ఆలస్యాలు లేవు — మీరు దిగగానే నమ్మకమైన, సౌకర్యవంతమైన రైడ్లు.',
+        'సాధారణ అద్దె ప్రక్రియను వదిలివేసి ఆన్‑టైమ్ ఎయిర్‌పోర్ట్ పికప్‌లను అనుభవించండి. లైన్లు లేవు, ఆలస్యాలు లేవు.',
+      heroBadge: 'సముద్ర తీరం నుండి మంచు కొండల వరకు',
+      heroTag: 'ప్రీమియం ఫ్లీట్',
     },
     contact: {
-      title: 'డ్రీమ్ డెస్టినేషన్స్ ట్రావెల్స్‌కు సంప్రదించండి',
+      title: 'డ్రీమ్ డెస్టినేషన్స్ ట్రావెల్స్‌ను సంప్రదించండి',
       intro:
-        'డ్రీమ్ డెస్టినేషన్స్ ట్రావెల్స్‌కు స్వాగతం! మీ ప్రయాణాలను మరచిపోలేని వాటిగా మార్చేందుకు మేము నమ్మకమైన మరియు సౌకర్యవంతమైన కార్ రెంటల్ సేవలను ప్రకటిస్తున్నాము. మీరు వ్యాపార యాత్ర లేదా వినోద గేట్వే ఆలోచిస్తున్నా, మా ఫ్లీట్ మీకు సేవ చేయడానికి సిద్ధంగా ఉంది.',
+        'డ్రీమ్ డెస్టినేషన్స్ ట్రావెల్స్‌కు స్వాగతం! విశాఖపట్నం, అరకు వ్యాలీ మరియు ఒడిశాలో నమ్మకమైన కార్ రెంటల్ మరియు టూర్ ప్యాకేజీలను అందిస్తున్నాము.',
       emailLabel: 'ఈమెయిల్',
       phoneLabel: 'ఫోన్',
       addressLabel: 'చిరునామా',
       ourLocation: 'మా స్థానం',
+      formTitle: 'వెంటనే విచారణ పంపండి',
+    },
+    footer: {
+      tagline:
+        'విశాఖపట్నం, అరకు మరియు ఒడిశాలో సౌకర్యవంతమైన ప్రయాణాలు మరియు కార్ రెంటల్స్ కోసం మీ నమ్మకమైన భాగస్వామి.',
+      quickLinks: 'త్వరిత లింకులు',
+      packages: 'టూర్ ప్యాకేజీలు',
+      contact: 'సంప్రదింపు వివరాలు',
+    },
+    packages: {
+      araku: {
+        title: 'అరకు టూర్ ప్యాకేజీలు',
+        description:
+          'మంచు కొండలు, బొర్రా గుహలు, కాఫీ తోటలు మరియు జలపాతాలతో కూడిన అరకు వ్యాలీ అందాలను సౌకర్యవంతమైన కార్లలో ఆస్వాదించండి.',
+      },
+      lambasingi: {
+        title: 'లంబసింగి టూర్ ప్యాకేజీలు',
+        description:
+          '"ఆంధ్ర కాశ్మీర్"గా పేరొందిన లంబసింగి మంచు ఉదయాలను, చల్లని వాతావరణాన్ని అనుభవించండి.',
+      },
+      vanajangi: {
+        title: 'వంజంగి టూర్ ప్యాకేజీలు',
+        description:
+          'మేఘాల పై నుండి అద్భుతమైన సూర్యోదయాన్ని చూసేందుకు వంజంగి కొండల ప్రైవేట్ టూర్ ప్యాకేజీ.',
+      },
+      temple: {
+        title: 'విశాఖపట్నం ఆలయ దర్శన ప్యాకేజీలు',
+        description:
+          'సింహాచలం, కనకమహాలక్ష్మి మరియు ఇస్కాన్ ఆలయాలను ఏసీ వాహనాలలో దర్శించుకోండి.',
+      },
+      vizagTour: {
+        title: 'విశాఖపట్నం సిటీ సైట్‌సీయింగ్ ప్యాకేజీలు',
+        description:
+          'ఆర్కే బీచ్, కైలాసగిరి, సబ్‌మెరైన్ మ్యూజియం మరియు యారాడ బీచ్ వంటి ప్రధాన ప్రదేశాలను చూసే పూర్తి రోజు పర్యటన.',
+      },
+      odisha: {
+        title: 'ఒడిశా ఫుల్ టూర్ ప్యాకేజీలు',
+        description:
+          'కోణార్క్ సూర్య దేవాలయం, పూరి జగన్నాథ్, చిలికా సరస్సు మరియు భువనేశ్వర్ దర్శన యాత్రలు.',
+      },
+    },
+    travelPlaces: {
+      araku: {
+        title: 'అరకు వ్యాలీ',
+        description:
+          'కాఫీ తోటలు, బొర్రా గుహలు మరియు జలపాతాలకు ప్రసిద్ధి చెందిన తూర్పు కనుమల హిల్ స్టేషన్.',
+      },
+      lambasingi: {
+        title: 'లంబసింగి',
+        description:
+          'చల్లని మంచు ఉదయాలు, ప్రకృతి సౌందర్యంతో "ఆంధ్ర కాశ్మీర్"గా పిలువబడే గ్రామం.',
+      },
+      vanajangi: {
+        title: 'వంజంగి',
+        description:
+          'మేఘాల సముద్రం పైన అద్భుతమైన సూర్యోదయ దృశ్యాలకు పేరొందిన పర్వత ప్రాంతం.',
+      },
+      temple: {
+        title: 'విజాగ్ ఆలయ టూర్',
+        description:
+          'సింహాచలం, కనకమహాలక్ష్మి మరియు ఇస్కాన్ ఆలయ దర్శనంతో ఆధ్యాత్మిక యాత్ర.',
+      },
+      vizagTour: {
+        title: 'విజాగ్ సిటీ టూర్',
+        description:
+          'ఆర్కే బీచ్, కైలాసగిరి మరియు సబ్‌మెరైన్ మ్యూజియంతో సహా నగర దర్శనం.',
+      },
+      odisha: {
+        title: 'ఒడిశా హెరిటేజ్ టూర్',
+        description:
+          'కోణార్క్, పూరి, భువనేశ్వర్ మరియు చిలికా సరస్సు సౌకర్యవంతమైన ప్రయాణం.',
+      },
     },
   },
 };
